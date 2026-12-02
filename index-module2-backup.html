@@ -1,0 +1,5284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #080b12;
+            --panel: #111625;
+            --panel-light: #171d2f;
+            --purple: #7c5cff;
+            --purple-dark: #6043e7;
+            --purple-light: #a392ff;
+            --cyan: #22d3ee;
+            --text: #ffffff;
+            --secondary: #a8b0c2;
+            --muted: #71798c;
+            --border: rgba(255, 255, 255, 0.09);
+            --success: #34d399;
+            --danger: #fb7185;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(124, 92, 255, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 25%,
+                    rgba(34, 211, 238, 0.10),
+                    transparent 28%
+                ),
+                var(--background);
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 76px;
+            padding: 0 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(8, 11, 18, 0.88);
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 10px 30px
+                rgba(124, 92, 255, 0.32);
+
+            font-size: 14px;
+        }
+
+        .logo-name {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #c4bbff
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-button {
+            padding: 11px 18px;
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .login-button {
+            color: white;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .register-button {
+            color: white;
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .logout-button {
+            color: #fecdd3;
+
+            background:
+                rgba(251, 113, 133, 0.09);
+
+            border:
+                1px solid
+                rgba(251, 113, 133, 0.22);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* LANDING */
+
+        .hero {
+            min-height: calc(100vh - 76px);
+            padding: 75px 7%;
+
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-left {
+            max-width: 700px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 24px;
+            padding: 8px 13px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(124, 92, 255, 0.11);
+
+            border:
+                1px solid
+                rgba(124, 92, 255, 0.25);
+
+            color: #d1cbff;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .green-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+            background: var(--success);
+
+            box-shadow:
+                0 0 12px
+                rgba(52, 211, 153, 0.8);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+
+            font-size:
+                clamp(48px, 6vw, 82px);
+
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .gradient {
+            background:
+                linear-gradient(
+                    90deg,
+                    #a392ff,
+                    #738cff,
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            margin-bottom: 32px;
+
+            color: var(--secondary);
+
+            font-size: 18px;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+
+            margin-bottom: 42px;
+        }
+
+        .hero-button {
+            padding: 15px 23px;
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .primary-button {
+            border: none;
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .secondary-button {
+            color: white;
+
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.11);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .stat-value {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* LANDING PREVIEW */
+
+        .preview-card {
+            width: min(100%, 520px);
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(23, 29, 47, 0.96),
+                    rgba(11, 15, 26, 0.98)
+                );
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0, 0, 0, 0.50);
+        }
+
+        .preview-header {
+            height: 60px;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.07);
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+            background: #454c5e;
+        }
+
+        .preview-body {
+            min-height: 410px;
+
+            display: grid;
+            grid-template-columns: 75px 150px 1fr;
+        }
+
+        .preview-servers {
+            padding: 16px 12px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            background:
+                rgba(3, 6, 12, 0.50);
+        }
+
+        .preview-server {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background: #1e2433;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .preview-server.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .preview-channels {
+            padding: 20px 14px;
+
+            background:
+                rgba(10, 14, 24, 0.62);
+        }
+
+        .preview-channel {
+            margin-bottom: 6px;
+            padding: 8px;
+
+            border-radius: 7px;
+
+            color: #8d95a8;
+
+            font-size: 11px;
+        }
+
+        .preview-channel.active {
+            color: white;
+
+            background:
+                rgba(124, 92, 255, 0.15);
+        }
+
+        .preview-chat {
+            padding: 20px;
+        }
+
+        .preview-message {
+            margin-top: 22px;
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            color: var(--secondary);
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            min-height: calc(100vh - 76px);
+            padding: 35px 5% 60px;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 24px;
+        }
+
+        .dashboard-heading h2 {
+            font-size: 30px;
+        }
+
+        .dashboard-heading p {
+            margin-top: 7px;
+            color: var(--secondary);
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(23, 29, 47, 0.94),
+                    rgba(13, 17, 29, 0.96)
+                );
+
+            border:
+                1px solid
+                var(--border);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.24);
+        }
+
+        /* DASHBOARD SIDEBAR */
+
+        .dashboard-sidebar {
+            padding: 24px;
+            height: fit-content;
+        }
+
+        .profile-avatar {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .profile-display-name {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .profile-username {
+            margin-top: 5px;
+            text-align: center;
+
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        .status-badge {
+            width: fit-content;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            margin: 14px auto 0;
+            padding: 7px 11px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(52, 211, 153, 0.10);
+
+            border:
+                1px solid
+                rgba(52, 211, 153, 0.24);
+
+            color: #a7f3d0;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+
+            margin: 22px 0;
+
+            background:
+                rgba(255, 255, 255, 0.07);
+        }
+
+        .sidebar-button {
+            width: 100%;
+
+            margin-bottom: 9px;
+            padding: 12px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.07);
+
+            text-align: left;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .sidebar-button:hover,
+        .sidebar-button.active {
+            background:
+                rgba(124, 92, 255, 0.15);
+
+            border-color:
+                rgba(124, 92, 255, 0.28);
+        }
+
+        .danger-sidebar-button {
+            color: #fecdd3;
+        }
+
+        /* PROFILE VIEW */
+
+        .profile-content {
+            padding: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-box {
+            padding: 18px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.07);
+        }
+
+        .info-label {
+            margin-bottom: 8px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .bio-box {
+            grid-column: 1 / -1;
+        }
+
+        .danger-zone {
+            margin-top: 22px;
+            padding: 20px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(251, 113, 133, 0.045);
+
+            border:
+                1px solid
+                rgba(251, 113, 133, 0.20);
+        }
+
+        .danger-zone h3 {
+            margin-bottom: 7px;
+            color: #fecdd3;
+        }
+
+        .danger-zone p {
+            color: var(--secondary);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .danger-button {
+            margin-top: 14px;
+            padding: 10px 15px;
+
+            border-radius: 9px;
+
+            border:
+                1px solid
+                rgba(251, 113, 133, 0.32);
+
+            color: white;
+
+            background:
+                rgba(225, 29, 72, 0.72);
+
+            font-weight: 700;
+        }
+
+        /* SERVERS VIEW */
+
+        .servers-workspace {
+            min-height: 650px;
+            overflow: hidden;
+
+            display: grid;
+            grid-template-columns: 84px 230px 1fr;
+        }
+
+        .server-rail {
+            padding: 18px 12px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+
+            background:
+                rgba(5, 8, 15, 0.72);
+
+            border-right:
+                1px solid
+                var(--border);
+        }
+
+        .server-rail-item {
+            width: 50px;
+            height: 50px;
+
+            border: none;
+            border-radius: 17px;
+
+            color: white;
+
+            background:
+                #202638;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            transition: 0.2s;
+        }
+
+        .server-rail-item:hover,
+        .server-rail-item.active {
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .add-server-button {
+            color: #9ff4d0;
+
+            background:
+                rgba(52, 211, 153, 0.10);
+
+            border:
+                1px solid
+                rgba(52, 211, 153, 0.20);
+
+            font-size: 25px;
+        }
+
+        .channel-panel {
+            padding: 20px 14px;
+
+            background:
+                rgba(12, 16, 27, 0.82);
+
+            border-right:
+                1px solid
+                var(--border);
+        }
+
+        .channel-panel-header {
+            margin-bottom: 23px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .channel-server-name {
+            font-weight: 800;
+            font-size: 14px;
+
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tiny-button {
+            width: 30px;
+            height: 30px;
+
+            border-radius: 8px;
+
+            color: white;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            border:
+                1px solid
+                var(--border);
+        }
+
+        .channel-heading {
+            margin-bottom: 9px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            color: var(--muted);
+
+            font-size: 10px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+        .channel-list-item {
+            width: 100%;
+
+            margin-bottom: 5px;
+            padding: 9px 10px;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            border: none;
+            border-radius: 8px;
+
+            color: #9aa2b5;
+            background: transparent;
+
+            text-align: left;
+        }
+
+        .channel-list-item:hover,
+        .channel-list-item.active {
+            color: white;
+
+            background:
+                rgba(124, 92, 255, 0.13);
+        }
+
+        .server-main {
+            padding: 28px;
+
+            background:
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(124, 92, 255, 0.09),
+                    transparent 30%
+                );
+        }
+
+        .empty-server-state {
+            min-height: 500px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+        }
+
+        .empty-server-icon {
+            width: 82px;
+            height: 82px;
+
+            margin-bottom: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(124, 92, 255, 0.28),
+                    rgba(34, 211, 238, 0.16)
+                );
+
+            font-size: 30px;
+        }
+
+        .empty-server-state p {
+            margin-top: 10px;
+
+            max-width: 430px;
+
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        .server-content-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .server-content-header h2 {
+            font-size: 27px;
+        }
+
+        .server-content-header p {
+            margin-top: 7px;
+
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        .server-action-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .small-action {
+            padding: 9px 12px;
+
+            border-radius: 9px;
+
+            color: white;
+
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid
+                var(--border);
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .small-action.danger {
+            color: #fecdd3;
+
+            background:
+                rgba(251, 113, 133, 0.08);
+
+            border-color:
+                rgba(251, 113, 133, 0.20);
+        }
+
+        .server-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+
+            margin-bottom: 24px;
+        }
+
+        .server-stat {
+            padding: 17px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.07);
+        }
+
+        .server-stat-value {
+            margin-bottom: 4px;
+
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .server-stat-label {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .channel-content-card {
+            padding: 22px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255, 255, 255, 0.03);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.07);
+        }
+
+        .channel-content-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .channel-content-card p {
+            color: var(--secondary);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* MODALS */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            z-index: 1000;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(2, 5, 11, 0.82);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(100%, 470px);
+            max-height: 92vh;
+
+            overflow-y: auto;
+            position: relative;
+
+            padding: 32px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(24, 30, 48, 0.99),
+                    rgba(13, 17, 29, 0.99)
+                );
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0, 0, 0, 0.65);
+        }
+
+        .danger-modal {
+            border-color:
+                rgba(251, 113, 133, 0.28);
+        }
+
+        .close-button {
+            width: 36px;
+            height: 36px;
+
+            position: absolute;
+            top: 20px;
+            right: 20px;
+
+            border: none;
+            border-radius: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            color: var(--secondary);
+
+            font-size: 20px;
+        }
+
+        .modal-logo {
+            width: 52px;
+            height: 52px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            font-weight: 800;
+        }
+
+        .danger-logo {
+            background:
+                linear-gradient(
+                    135deg,
+                    #e11d48,
+                    #fb7185
+                );
+        }
+
+        .modal h2 {
+            margin-bottom: 8px;
+            font-size: 27px;
+        }
+
+        .modal-description {
+            margin-bottom: 23px;
+
+            color: var(--secondary);
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #c9cfdb;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: white;
+
+            background:
+                #1b2132;
+
+            resize: vertical;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color:
+                rgba(124, 92, 255, 0.75);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(124, 92, 255, 0.10);
+        }
+
+        .submit-button {
+            width: 100%;
+
+            margin-top: 7px;
+            padding: 14px;
+
+            border: none;
+            border-radius: 11px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+
+            font-weight: 700;
+        }
+
+        .danger-submit-button {
+            background:
+                linear-gradient(
+                    135deg,
+                    #e11d48,
+                    #be123c
+                );
+        }
+
+        .submit-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+
+            margin-bottom: 16px;
+            padding: 11px 12px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-message.error {
+            display: block;
+
+            color: #fecdd3;
+
+            background:
+                rgba(251, 113, 133, 0.10);
+
+            border:
+                1px solid
+                rgba(251, 113, 133, 0.24);
+        }
+
+        .form-message.success {
+            display: block;
+
+            color: #a7f3d0;
+
+            background:
+                rgba(52, 211, 153, 0.10);
+
+            border:
+                1px solid
+                rgba(52, 211, 153, 0.24);
+        }
+
+        .form-footer {
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+        .form-link,
+        .forgot-link {
+            color: var(--purple-light);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .forgot-row {
+            margin-top: -5px;
+            margin-bottom: 17px;
+
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .password-note,
+        .danger-warning {
+            padding: 12px;
+            margin-bottom: 17px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .password-note {
+            color: #c7c0ff;
+
+            background:
+                rgba(124, 92, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(124, 92, 255, 0.18);
+        }
+
+        .danger-warning {
+            color: #fecdd3;
+
+            background:
+                rgba(251, 113, 133, 0.08);
+
+            border:
+                1px solid
+                rgba(251, 113, 133, 0.20);
+        }
+
+        .character-count {
+            margin-top: 5px;
+            text-align: right;
+
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 1050px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .servers-workspace {
+                grid-template-columns: 75px 200px 1fr;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .servers-workspace {
+                grid-template-columns: 70px 1fr;
+            }
+
+            .channel-panel {
+                display: none;
+            }
+
+            .server-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .hero {
+                padding: 55px 20px;
+            }
+
+            .dashboard {
+                padding: 25px 15px 50px;
+            }
+
+            .preview-body {
+                grid-template-columns: 60px 105px 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bio-box {
+                grid-column: auto;
+            }
+
+            .servers-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .server-rail {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .server-main {
+                padding: 20px;
+            }
+
+            .server-content-header {
+                flex-direction: column;
+            }
+
+            .modal {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">GH</div>
+            <div class="logo-name">GamerHub</div>
+        </div>
+
+        <div class="nav-actions" id="guestNavActions">
+            <button
+                class="nav-button login-button"
+                id="loginButton"
+            >
+                Login
+            </button>
+
+            <button
+                class="nav-button register-button"
+                id="registerButton"
+            >
+                Join GamerHub
+            </button>
+        </div>
+
+        <div
+            class="nav-actions hidden"
+            id="userNavActions"
+        >
+            <button
+                class="nav-button logout-button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- LANDING PAGE -->
+
+    <main class="hero" id="landingPage">
+
+        <section class="hero-left">
+
+            <div class="badge">
+                <div class="green-dot"></div>
+                Built for gamers. Powered by community.
+            </div>
+
+            <h1>
+                Where gamers
+                <span class="gradient">
+                    connect, compete & belong.
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                GamerHub brings gaming communities,
+                friends, conversations, game libraries,
+                lobbies, achievements and competition
+                together in one connected platform.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="hero-button primary-button"
+                    id="heroRegisterButton"
+                >
+                    Create Free Account
+                </button>
+
+                <button
+                    class="hero-button secondary-button"
+                    id="heroLoginButton"
+                >
+                    Login to GamerHub
+                </button>
+
+            </div>
+
+            <div class="stats">
+
+                <div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">
+                        Integrated Modules
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stat-value">Cloud</div>
+                    <div class="stat-label">
+                        PostgreSQL Database
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stat-value">Secure</div>
+                    <div class="stat-label">
+                        JWT Authentication
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <div class="preview-card">
+
+                <div class="preview-header">
+
+                    <div class="dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+
+                    <span>GamerHub Arena</span>
+
+                    <div></div>
+
+                </div>
+
+                <div class="preview-body">
+
+                    <div class="preview-servers">
+
+                        <div class="preview-server active">
+                            GH
+                        </div>
+
+                        <div class="preview-server">
+                            V
+                        </div>
+
+                        <div class="preview-server">
+                            R
+                        </div>
+
+                        <div class="preview-server">
+                            +
+                        </div>
+
+                    </div>
+
+                    <div class="preview-channels">
+
+                        <strong>
+                            Gaming Arena
+                        </strong>
+
+                        <div style="height:20px"></div>
+
+                        <div class="preview-channel active">
+                            # general
+                        </div>
+
+                        <div class="preview-channel">
+                            # valorant
+                        </div>
+
+                        <div class="preview-channel">
+                            # announcements
+                        </div>
+
+                    </div>
+
+                    <div class="preview-chat">
+
+                        <strong>
+                            # general
+                        </strong>
+
+                        <div class="preview-message">
+                            <strong>Ayaan</strong>
+                            <br><br>
+                            Anyone ready for a match tonight?
+                        </div>
+
+                        <div class="preview-message">
+                            <strong>Raven</strong>
+                            <br><br>
+                            I'm in. Let's create a lobby!
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- DASHBOARD -->
+
+    <main
+        class="dashboard hidden"
+        id="dashboardPage"
+    >
+
+        <div class="dashboard-heading">
+
+            <h2>
+                Welcome to GamerHub
+            </h2>
+
+            <p>
+                Manage your identity, servers and gaming communities.
+            </p>
+
+        </div>
+
+        <div class="dashboard-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="dashboard-card dashboard-sidebar">
+
+                <div
+                    class="profile-avatar"
+                    id="dashboardAvatar"
+                >
+                    GH
+                </div>
+
+                <div
+                    class="profile-display-name"
+                    id="dashboardDisplayName"
+                >
+                    Gamer
+                </div>
+
+                <div
+                    class="profile-username"
+                    id="dashboardUsername"
+                >
+                    @username
+                </div>
+
+                <div class="status-badge">
+                    <div class="green-dot"></div>
+
+                    <span id="dashboardStatus">
+                        ACTIVE
+                    </span>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <button
+                    class="sidebar-button active"
+                    id="profileViewButton"
+                >
+                    👤 My Profile
+                </button>
+
+                <button
+                    class="sidebar-button"
+                    id="serversViewButton"
+                >
+                    🎮 My Servers
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <button
+                    class="sidebar-button"
+                    id="editProfileButton"
+                >
+                    ✏️ Edit Profile
+                </button>
+
+                <button
+                    class="sidebar-button"
+                    id="changePasswordButton"
+                >
+                    🔐 Change Password
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <button
+                    class="sidebar-button danger-sidebar-button"
+                    id="deactivateAccountButton"
+                >
+                    ⚠️ Deactivate Account
+                </button>
+
+            </aside>
+
+            <!-- PROFILE VIEW -->
+
+            <section
+                class="dashboard-card profile-content"
+                id="profileView"
+            >
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>My Profile</h2>
+
+                        <p>
+                            Your GamerHub account information.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+                        <div class="info-label">
+                            Display Name
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileDisplayName"
+                        >
+                            -
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">
+                            Username
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileUsername"
+                        >
+                            -
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">
+                            Email Address
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileEmail"
+                        >
+                            -
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">
+                            Account Status
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileStatus"
+                        >
+                            -
+                        </div>
+                    </div>
+
+                    <div class="info-box bio-box">
+                        <div class="info-label">
+                            Bio
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileBio"
+                        >
+                            No bio added yet.
+                        </div>
+                    </div>
+
+                    <div class="info-box bio-box">
+                        <div class="info-label">
+                            Avatar URL
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileAvatarUrl"
+                        >
+                            No avatar URL added.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="danger-zone">
+
+                    <h3>
+                        Danger Zone
+                    </h3>
+
+                    <p>
+                        Deactivating your account prevents
+                        login and access to protected GamerHub
+                        features.
+                    </p>
+
+                    <button
+                        class="danger-button"
+                        id="deactivateAccountContentButton"
+                    >
+                        Deactivate My Account
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- SERVERS VIEW -->
+
+            <section
+                class="dashboard-card servers-workspace hidden"
+                id="serversView"
+            >
+
+                <!-- SERVER RAIL -->
+
+                <div class="server-rail">
+
+                    <button
+                        class="server-rail-item add-server-button"
+                        id="createServerButton"
+                        title="Create Server"
+                    >
+                        +
+                    </button>
+
+                    <div
+                        id="serverRailList"
+                        style="
+                            display:flex;
+                            flex-direction:column;
+                            gap:11px;
+                            align-items:center;
+                        "
+                    ></div>
+
+                </div>
+
+                <!-- CHANNEL PANEL -->
+
+                <div class="channel-panel">
+
+                    <div class="channel-panel-header">
+
+                        <div
+                            class="channel-server-name"
+                            id="channelServerName"
+                        >
+                            Select a Server
+                        </div>
+
+                        <button
+                            class="tiny-button hidden"
+                            id="createChannelButton"
+                            title="Create Channel"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                    <div class="channel-heading">
+                        Channels
+                    </div>
+
+                    <div id="channelList">
+
+                        <div style="
+                            color:#71798c;
+                            font-size:12px;
+                            line-height:1.5;
+                        ">
+                            Select a server to view channels.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SERVER MAIN CONTENT -->
+
+                <div
+                    class="server-main"
+                    id="serverMain"
+                >
+
+                    <div class="empty-server-state">
+
+                        <div class="empty-server-icon">
+                            🎮
+                        </div>
+
+                        <h2>
+                            Your GamerHub Servers
+                        </h2>
+
+                        <p>
+                            Create your first gaming community
+                            or select one of your existing servers
+                            from the sidebar.
+                        </p>
+
+                        <button
+                            class="hero-button primary-button"
+                            id="emptyCreateServerButton"
+                            style="margin-top:22px"
+                        >
+                            Create Server
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- REGISTER MODAL -->
+
+    <div class="modal-overlay" id="registerModal">
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeRegisterModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">GH</div>
+
+            <h2>Join GamerHub</h2>
+
+            <p class="modal-description">
+                Create your gaming identity and join
+                the GamerHub community.
+            </p>
+
+            <div
+                class="form-message"
+                id="registerMessage"
+            ></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label>Username</label>
+
+                    <input
+                        id="registerUsername"
+                        type="text"
+                        maxlength="30"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Display Name</label>
+
+                    <input
+                        id="registerDisplayName"
+                        type="text"
+                        maxlength="50"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+
+                    <input
+                        id="registerEmail"
+                        type="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <input
+                        id="registerPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="registerSubmitButton"
+                    type="submit"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                Already have an account?
+
+                <span
+                    class="form-link"
+                    id="registerToLogin"
+                >
+                    Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LOGIN MODAL -->
+
+    <div class="modal-overlay" id="loginModal">
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeLoginModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">GH</div>
+
+            <h2>Welcome back</h2>
+
+            <p class="modal-description">
+                Login to continue to your GamerHub account.
+            </p>
+
+            <div
+                class="form-message"
+                id="loginMessage"
+            ></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Email</label>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="forgot-row">
+
+                    <span
+                        class="forgot-link"
+                        id="forgotPasswordLink"
+                    >
+                        Forgot Password?
+                    </span>
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="loginSubmitButton"
+                    type="submit"
+                >
+                    Login to GamerHub
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                New to GamerHub?
+
+                <span
+                    class="form-link"
+                    id="loginToRegister"
+                >
+                    Create Account
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FORGOT PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="forgotPasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeForgotPasswordModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">🔑</div>
+
+            <h2>Forgot Password?</h2>
+
+            <p class="modal-description">
+                Enter the email connected to your GamerHub account.
+            </p>
+
+            <div
+                class="form-message"
+                id="forgotPasswordMessage"
+            ></div>
+
+            <form id="forgotPasswordForm">
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        id="forgotPasswordEmail"
+                        type="email"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="forgotPasswordSubmitButton"
+                >
+                    Send Reset Instructions
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                <span
+                    class="form-link"
+                    id="forgotToLogin"
+                >
+                    Back to Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESET PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="resetPasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeResetPasswordModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">🛡️</div>
+
+            <h2>Reset Password</h2>
+
+            <p class="modal-description">
+                Create a new password for your GamerHub account.
+            </p>
+
+            <div class="password-note">
+                Password must contain at least 8 characters.
+                The reset link can only be used once.
+            </div>
+
+            <div
+                class="form-message"
+                id="resetPasswordMessage"
+            ></div>
+
+            <form id="resetPasswordForm">
+
+                <div class="form-group">
+                    <label>New Password</label>
+
+                    <input
+                        id="resetNewPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+
+                    <input
+                        id="resetConfirmPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="resetPasswordSubmitButton"
+                >
+                    Reset Password
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                <span
+                    class="form-link"
+                    id="resetToLogin"
+                >
+                    Back to Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="editProfileModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeEditProfileModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">✏️</div>
+
+            <h2>Edit Profile</h2>
+
+            <p class="modal-description">
+                Customize your GamerHub profile.
+            </p>
+
+            <div
+                class="form-message"
+                id="editProfileMessage"
+            ></div>
+
+            <form id="editProfileForm">
+
+                <div class="form-group">
+                    <label>Display Name</label>
+
+                    <input
+                        id="editDisplayName"
+                        maxlength="50"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+
+                    <label>Bio</label>
+
+                    <textarea
+                        id="editBio"
+                        maxlength="500"
+                    ></textarea>
+
+                    <div
+                        class="character-count"
+                        id="bioCharacterCount"
+                    >
+                        0 / 500
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Avatar URL</label>
+
+                    <input
+                        id="editAvatarUrl"
+                        type="text"
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="editProfileSubmitButton"
+                >
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="changePasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeChangePasswordModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">🔐</div>
+
+            <h2>Change Password</h2>
+
+            <div
+                class="form-message"
+                id="changePasswordMessage"
+            ></div>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+
+                    <label>Current Password</label>
+
+                    <input
+                        id="currentPassword"
+                        type="password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>New Password</label>
+
+                    <input
+                        id="newPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Confirm New Password</label>
+
+                    <input
+                        id="confirmNewPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="changePasswordSubmitButton"
+                >
+                    Change Password
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- DEACTIVATE ACCOUNT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deactivateAccountModal"
+    >
+
+        <div class="modal danger-modal">
+
+            <button
+                class="close-button"
+                id="closeDeactivateAccountModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo danger-logo">
+                ⚠️
+            </div>
+
+            <h2>Deactivate Account</h2>
+
+            <p class="modal-description">
+                Enter your current password to confirm.
+            </p>
+
+            <div class="danger-warning">
+                After deactivation you will no longer
+                be able to login.
+            </div>
+
+            <div
+                class="form-message"
+                id="deactivateAccountMessage"
+            ></div>
+
+            <form id="deactivateAccountForm">
+
+                <div class="form-group">
+
+                    <label>Current Password</label>
+
+                    <input
+                        id="deactivatePassword"
+                        type="password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button danger-submit-button"
+                    id="deactivateAccountSubmitButton"
+                >
+                    Deactivate My Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CREATE SERVER MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="createServerModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeCreateServerModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">🎮</div>
+
+            <h2>Create a Server</h2>
+
+            <p class="modal-description">
+                Build a new GamerHub community for your friends
+                and gaming groups.
+            </p>
+
+            <div
+                class="form-message"
+                id="createServerMessage"
+            ></div>
+
+            <form id="createServerForm">
+
+                <div class="form-group">
+
+                    <label>Server Name</label>
+
+                    <input
+                        id="createServerName"
+                        maxlength="100"
+                        placeholder="Gaming Squad"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="createServerDescription"
+                        maxlength="500"
+                        placeholder="What is your server about?"
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Server Icon URL</label>
+
+                    <input
+                        id="createServerIconUrl"
+                        placeholder="Optional"
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="createServerSubmitButton"
+                >
+                    Create Server
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT SERVER MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="editServerModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeEditServerModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">⚙️</div>
+
+            <h2>Edit Server</h2>
+
+            <div
+                class="form-message"
+                id="editServerMessage"
+            ></div>
+
+            <form id="editServerForm">
+
+                <div class="form-group">
+
+                    <label>Server Name</label>
+
+                    <input
+                        id="editServerName"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="editServerDescription"
+                        maxlength="500"
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Icon URL</label>
+
+                    <input
+                        id="editServerIconUrl"
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="editServerSubmitButton"
+                >
+                    Save Server
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CHANNEL MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="channelModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeChannelModal"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">#</div>
+
+            <h2 id="channelModalTitle">
+                Create Channel
+            </h2>
+
+            <p class="modal-description">
+                Organize your server with text and announcement channels.
+            </p>
+
+            <div
+                class="form-message"
+                id="channelMessage"
+            ></div>
+
+            <form id="channelForm">
+
+                <div class="form-group">
+
+                    <label>Channel Name</label>
+
+                    <input
+                        id="channelName"
+                        maxlength="100"
+                        placeholder="gaming-chat"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Topic</label>
+
+                    <textarea
+                        id="channelTopic"
+                        maxlength="500"
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Channel Type</label>
+
+                    <select id="channelType">
+
+                        <option value="TEXT">
+                            Text
+                        </option>
+
+                        <option value="ANNOUNCEMENT">
+                            Announcement
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="channelSubmitButton"
+                >
+                    Create Channel
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL =
+            "http://localhost:3000";
+
+        let currentUser = null;
+        let currentResetToken = null;
+
+        let servers = [];
+        let currentServer = null;
+        let currentChannel = null;
+        let editingChannelId = null;
+
+        const landingPage =
+            document.getElementById("landingPage");
+
+        const dashboardPage =
+            document.getElementById("dashboardPage");
+
+        const guestNavActions =
+            document.getElementById("guestNavActions");
+
+        const userNavActions =
+            document.getElementById("userNavActions");
+
+        const profileView =
+            document.getElementById("profileView");
+
+        const serversView =
+            document.getElementById("serversView");
+
+        const profileViewButton =
+            document.getElementById("profileViewButton");
+
+        const serversViewButton =
+            document.getElementById("serversViewButton");
+
+        const registerModal =
+            document.getElementById("registerModal");
+
+        const loginModal =
+            document.getElementById("loginModal");
+
+        const forgotPasswordModal =
+            document.getElementById("forgotPasswordModal");
+
+        const resetPasswordModal =
+            document.getElementById("resetPasswordModal");
+
+        const editProfileModal =
+            document.getElementById("editProfileModal");
+
+        const changePasswordModal =
+            document.getElementById("changePasswordModal");
+
+        const deactivateAccountModal =
+            document.getElementById("deactivateAccountModal");
+
+        const createServerModal =
+            document.getElementById("createServerModal");
+
+        const editServerModal =
+            document.getElementById("editServerModal");
+
+        const channelModal =
+            document.getElementById("channelModal");
+
+        function clearMessage(element) {
+
+            element.className =
+                "form-message";
+
+            element.textContent =
+                "";
+
+        }
+
+        function getToken() {
+
+            return localStorage.getItem(
+                "gamerhubToken"
+            );
+
+        }
+
+        function closeAllModals() {
+
+            [
+                registerModal,
+                loginModal,
+                forgotPasswordModal,
+                resetPasswordModal,
+                editProfileModal,
+                changePasswordModal,
+                deactivateAccountModal,
+                createServerModal,
+                editServerModal,
+                channelModal
+            ].forEach(
+                modal =>
+                    modal.classList.remove("show")
+            );
+
+        }
+
+        function removeResetTokenFromUrl() {
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+        }
+
+        function getInitials(value) {
+
+            if (!value) {
+                return "GH";
+            }
+
+            const words =
+                value.trim().split(/\s+/);
+
+            if (words.length === 1) {
+
+                return words[0]
+                    .substring(0, 2)
+                    .toUpperCase();
+
+            }
+
+            return (
+                words[0][0] +
+                words[1][0]
+            ).toUpperCase();
+
+        }
+
+        function displayUser(user) {
+
+            currentUser = user;
+
+            const displayName =
+                user.displayName ||
+                user.username;
+
+            document.getElementById(
+                "dashboardAvatar"
+            ).textContent =
+                getInitials(displayName);
+
+            document.getElementById(
+                "dashboardDisplayName"
+            ).textContent =
+                displayName;
+
+            document.getElementById(
+                "dashboardUsername"
+            ).textContent =
+                `@${user.username}`;
+
+            document.getElementById(
+                "dashboardStatus"
+            ).textContent =
+                user.accountStatus;
+
+            document.getElementById(
+                "profileDisplayName"
+            ).textContent =
+                displayName;
+
+            document.getElementById(
+                "profileUsername"
+            ).textContent =
+                user.username;
+
+            document.getElementById(
+                "profileEmail"
+            ).textContent =
+                user.email;
+
+            document.getElementById(
+                "profileStatus"
+            ).textContent =
+                user.accountStatus;
+
+            document.getElementById(
+                "profileBio"
+            ).textContent =
+                user.bio ||
+                "No bio added yet.";
+
+            document.getElementById(
+                "profileAvatarUrl"
+            ).textContent =
+                user.avatarUrl ||
+                "No avatar URL added.";
+
+        }
+
+        function showProfileView() {
+
+            profileView.classList.remove(
+                "hidden"
+            );
+
+            serversView.classList.add(
+                "hidden"
+            );
+
+            profileViewButton.classList.add(
+                "active"
+            );
+
+            serversViewButton.classList.remove(
+                "active"
+            );
+
+        }
+
+        async function showServersView() {
+
+            profileView.classList.add(
+                "hidden"
+            );
+
+            serversView.classList.remove(
+                "hidden"
+            );
+
+            profileViewButton.classList.remove(
+                "active"
+            );
+
+            serversViewButton.classList.add(
+                "active"
+            );
+
+            await loadServers();
+
+        }
+
+        function showDashboard(user) {
+
+            displayUser(user);
+
+            landingPage.classList.add(
+                "hidden"
+            );
+
+            dashboardPage.classList.remove(
+                "hidden"
+            );
+
+            guestNavActions.classList.add(
+                "hidden"
+            );
+
+            userNavActions.classList.remove(
+                "hidden"
+            );
+
+            closeAllModals();
+
+            showProfileView();
+
+        }
+
+        function showLandingPage() {
+
+            dashboardPage.classList.add(
+                "hidden"
+            );
+
+            landingPage.classList.remove(
+                "hidden"
+            );
+
+            userNavActions.classList.add(
+                "hidden"
+            );
+
+            guestNavActions.classList.remove(
+                "hidden"
+            );
+
+            currentUser = null;
+            servers = [];
+            currentServer = null;
+            currentChannel = null;
+
+            closeAllModals();
+
+        }
+
+        async function loadCurrentUser() {
+
+            const token =
+                getToken();
+
+            if (!token) {
+
+                showLandingPage();
+                return;
+
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/users/me`,
+                        {
+                            headers: {
+                                Authorization:
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    localStorage.removeItem(
+                        "gamerhubToken"
+                    );
+
+                    localStorage.removeItem(
+                        "gamerhubUser"
+                    );
+
+                    showLandingPage();
+                    return;
+
+                }
+
+                localStorage.setItem(
+                    "gamerhubUser",
+                    JSON.stringify(data.user)
+                );
+
+                showDashboard(
+                    data.user
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Load user error:",
+                    error
+                );
+
+                showLandingPage();
+
+            }
+
+        }
+
+        /* AUTH MODALS */
+
+        function openRegisterModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                document.getElementById(
+                    "registerMessage"
+                )
+            );
+
+            registerModal.classList.add(
+                "show"
+            );
+
+        }
+
+        function openLoginModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                document.getElementById(
+                    "loginMessage"
+                )
+            );
+
+            loginModal.classList.add(
+                "show"
+            );
+
+        }
+
+        function openForgotPasswordModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                document.getElementById(
+                    "forgotPasswordMessage"
+                )
+            );
+
+            document.getElementById(
+                "forgotPasswordForm"
+            ).reset();
+
+            forgotPasswordModal.classList.add(
+                "show"
+            );
+
+        }
+
+        function openResetPasswordModal(token) {
+
+            currentResetToken = token;
+
+            closeAllModals();
+
+            clearMessage(
+                document.getElementById(
+                    "resetPasswordMessage"
+                )
+            );
+
+            document.getElementById(
+                "resetPasswordForm"
+            ).reset();
+
+            resetPasswordModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "registerButton"
+        ).onclick =
+            openRegisterModal;
+
+        document.getElementById(
+            "heroRegisterButton"
+        ).onclick =
+            openRegisterModal;
+
+        document.getElementById(
+            "loginButton"
+        ).onclick =
+            openLoginModal;
+
+        document.getElementById(
+            "heroLoginButton"
+        ).onclick =
+            openLoginModal;
+
+        document.getElementById(
+            "registerToLogin"
+        ).onclick =
+            openLoginModal;
+
+        document.getElementById(
+            "loginToRegister"
+        ).onclick =
+            openRegisterModal;
+
+        document.getElementById(
+            "forgotPasswordLink"
+        ).onclick =
+            openForgotPasswordModal;
+
+        document.getElementById(
+            "forgotToLogin"
+        ).onclick =
+            openLoginModal;
+
+        document.getElementById(
+            "closeRegisterModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "closeLoginModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "closeForgotPasswordModal"
+        ).onclick =
+            closeAllModals;
+
+        /* REGISTER */
+
+        document.getElementById(
+            "registerForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById(
+                        "registerSubmitButton"
+                    );
+
+                const message =
+                    document.getElementById(
+                        "registerMessage"
+                    );
+
+                button.disabled = true;
+                button.textContent =
+                    "Creating Account...";
+
+                clearMessage(message);
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/auth/register`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        username:
+                                            document.getElementById(
+                                                "registerUsername"
+                                            ).value,
+
+                                        displayName:
+                                            document.getElementById(
+                                                "registerDisplayName"
+                                            ).value,
+
+                                        email:
+                                            document.getElementById(
+                                                "registerEmail"
+                                            ).value,
+
+                                        password:
+                                            document.getElementById(
+                                                "registerPassword"
+                                            ).value
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok) {
+
+                        message.className =
+                            "form-message error";
+
+                        message.textContent =
+                            data.message;
+
+                        return;
+
+                    }
+
+                    localStorage.setItem(
+                        "gamerhubToken",
+                        data.token
+                    );
+
+                    localStorage.setItem(
+                        "gamerhubUser",
+                        JSON.stringify(data.user)
+                    );
+
+                    document.getElementById(
+                        "registerForm"
+                    ).reset();
+
+                    showDashboard(
+                        data.user
+                    );
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Cannot connect to the GamerHub backend.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent =
+                        "Create Account";
+
+                }
+
+            }
+        );
+
+        /* LOGIN */
+
+        document.getElementById(
+            "loginForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById(
+                        "loginMessage"
+                    );
+
+                const button =
+                    document.getElementById(
+                        "loginSubmitButton"
+                    );
+
+                clearMessage(message);
+
+                button.disabled = true;
+
+                button.textContent =
+                    "Logging In...";
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/auth/login`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        email:
+                                            document.getElementById(
+                                                "loginEmail"
+                                            ).value,
+
+                                        password:
+                                            document.getElementById(
+                                                "loginPassword"
+                                            ).value
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok) {
+
+                        message.className =
+                            "form-message error";
+
+                        message.textContent =
+                            data.message;
+
+                        return;
+
+                    }
+
+                    localStorage.setItem(
+                        "gamerhubToken",
+                        data.token
+                    );
+
+                    localStorage.setItem(
+                        "gamerhubUser",
+                        JSON.stringify(data.user)
+                    );
+
+                    document.getElementById(
+                        "loginForm"
+                    ).reset();
+
+                    showDashboard(
+                        data.user
+                    );
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Cannot connect to the GamerHub backend.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent =
+                        "Login to GamerHub";
+
+                }
+
+            }
+        );
+
+        /* FORGOT PASSWORD */
+
+        document.getElementById(
+            "forgotPasswordForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById(
+                        "forgotPasswordSubmitButton"
+                    );
+
+                const message =
+                    document.getElementById(
+                        "forgotPasswordMessage"
+                    );
+
+                clearMessage(message);
+
+                button.disabled = true;
+                button.textContent = "Sending...";
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/auth/forgot-password`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        email:
+                                            document.getElementById(
+                                                "forgotPasswordEmail"
+                                            ).value
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    message.className =
+                        response.ok
+                            ? "form-message success"
+                            : "form-message error";
+
+                    message.textContent =
+                        data.message;
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Cannot connect to the GamerHub backend.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                    button.textContent =
+                        "Send Reset Instructions";
+
+                }
+
+            }
+        );
+
+        /* RESET PASSWORD */
+
+        document.getElementById(
+            "resetPasswordForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById(
+                        "resetPasswordMessage"
+                    );
+
+                const newPassword =
+                    document.getElementById(
+                        "resetNewPassword"
+                    ).value;
+
+                const confirmPassword =
+                    document.getElementById(
+                        "resetConfirmPassword"
+                    ).value;
+
+                clearMessage(message);
+
+                if (
+                    newPassword !==
+                    confirmPassword
+                ) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "New password and confirmation do not match.";
+
+                    return;
+
+                }
+
+                if (!currentResetToken) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "This password reset link is invalid or has expired.";
+
+                    return;
+
+                }
+
+                const button =
+                    document.getElementById(
+                        "resetPasswordSubmitButton"
+                    );
+
+                button.disabled = true;
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/auth/reset-password`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        token:
+                                            currentResetToken,
+
+                                        newPassword
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok) {
+
+                        message.className =
+                            "form-message error";
+
+                        message.textContent =
+                            data.message;
+
+                        return;
+
+                    }
+
+                    localStorage.removeItem(
+                        "gamerhubToken"
+                    );
+
+                    localStorage.removeItem(
+                        "gamerhubUser"
+                    );
+
+                    currentResetToken = null;
+
+                    removeResetTokenFromUrl();
+
+                    message.className =
+                        "form-message success";
+
+                    message.textContent =
+                        data.message;
+
+                    document.getElementById(
+                        "resetPasswordForm"
+                    ).reset();
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Cannot connect to the GamerHub backend.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+        document.getElementById(
+            "resetToLogin"
+        ).onclick =
+            function () {
+
+                currentResetToken = null;
+
+                removeResetTokenFromUrl();
+
+                openLoginModal();
+
+            };
+
+        document.getElementById(
+            "closeResetPasswordModal"
+        ).onclick =
+            function () {
+
+                currentResetToken = null;
+
+                removeResetTokenFromUrl();
+
+                resetPasswordModal.classList.remove(
+                    "show"
+                );
+
+            };
+
+        /* LOGOUT */
+
+        document.getElementById(
+            "logoutButton"
+        ).onclick =
+            function () {
+
+                localStorage.removeItem(
+                    "gamerhubToken"
+                );
+
+                localStorage.removeItem(
+                    "gamerhubUser"
+                );
+
+                showLandingPage();
+
+            };
+
+        /* DASHBOARD VIEW BUTTONS */
+
+        profileViewButton.onclick =
+            showProfileView;
+
+        serversViewButton.onclick =
+            showServersView;
+
+        /* EDIT PROFILE */
+
+        const editBio =
+            document.getElementById(
+                "editBio"
+            );
+
+        function updateBioCount() {
+
+            document.getElementById(
+                "bioCharacterCount"
+            ).textContent =
+                `${editBio.value.length} / 500`;
+
+        }
+
+        editBio.addEventListener(
+            "input",
+            updateBioCount
+        );
+
+        document.getElementById(
+            "editProfileButton"
+        ).onclick =
+            function () {
+
+                if (!currentUser) {
+                    return;
+                }
+
+                clearMessage(
+                    document.getElementById(
+                        "editProfileMessage"
+                    )
+                );
+
+                document.getElementById(
+                    "editDisplayName"
+                ).value =
+                    currentUser.displayName ||
+                    currentUser.username;
+
+                document.getElementById(
+                    "editBio"
+                ).value =
+                    currentUser.bio || "";
+
+                document.getElementById(
+                    "editAvatarUrl"
+                ).value =
+                    currentUser.avatarUrl || "";
+
+                updateBioCount();
+
+                editProfileModal.classList.add(
+                    "show"
+                );
+
+            };
+
+        document.getElementById(
+            "closeEditProfileModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "editProfileForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const token =
+                    getToken();
+
+                const message =
+                    document.getElementById(
+                        "editProfileMessage"
+                    );
+
+                const button =
+                    document.getElementById(
+                        "editProfileSubmitButton"
+                    );
+
+                clearMessage(message);
+
+                button.disabled = true;
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/users/me`,
+                            {
+                                method: "PUT",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json",
+
+                                    Authorization:
+                                        `Bearer ${token}`
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        displayName:
+                                            document.getElementById(
+                                                "editDisplayName"
+                                            ).value,
+
+                                        bio:
+                                            document.getElementById(
+                                                "editBio"
+                                            ).value,
+
+                                        avatarUrl:
+                                            document.getElementById(
+                                                "editAvatarUrl"
+                                            ).value
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok) {
+
+                        message.className =
+                            "form-message error";
+
+                        message.textContent =
+                            data.message;
+
+                        return;
+
+                    }
+
+                    localStorage.setItem(
+                        "gamerhubUser",
+                        JSON.stringify(data.user)
+                    );
+
+                    displayUser(
+                        data.user
+                    );
+
+                    message.className =
+                        "form-message success";
+
+                    message.textContent =
+                        data.message;
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Cannot connect to the GamerHub backend.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+        /* CHANGE PASSWORD */
+
+        document.getElementById(
+            "changePasswordButton"
+        ).onclick =
+            function () {
+
+                document.getElementById(
+                    "changePasswordForm"
+                ).reset();
+
+                clearMessage(
+                    document.getElementById(
+                        "changePasswordMessage"
+                    )
+                );
+
+                changePasswordModal.classList.add(
+                    "show"
+                );
+
+            };
+
+        document.getElementById(
+            "closeChangePasswordModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "changePasswordForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const token =
+                    getToken();
+
+                const message =
+                    document.getElementById(
+                        "changePasswordMessage"
+                    );
+
+                const currentPassword =
+                    document.getElementById(
+                        "currentPassword"
+                    ).value;
+
+                const newPassword =
+                    document.getElementById(
+                        "newPassword"
+                    ).value;
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmNewPassword"
+                    ).value;
+
+                clearMessage(message);
+
+                if (
+                    newPassword !==
+                    confirmPassword
+                ) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "New password and confirmation do not match.";
+
+                    return;
+
+                }
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/users/change-password`,
+                        {
+                            method: "PUT",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    `Bearer ${token}`
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    currentPassword,
+                                    newPassword
+                                })
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                message.className =
+                    response.ok
+                        ? "form-message success"
+                        : "form-message error";
+
+                message.textContent =
+                    data.message;
+
+                if (response.ok) {
+
+                    document.getElementById(
+                        "changePasswordForm"
+                    ).reset();
+
+                }
+
+            }
+        );
+
+        /* DEACTIVATE ACCOUNT */
+
+        function openDeactivateAccountModal() {
+
+            document.getElementById(
+                "deactivateAccountForm"
+            ).reset();
+
+            clearMessage(
+                document.getElementById(
+                    "deactivateAccountMessage"
+                )
+            );
+
+            deactivateAccountModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "deactivateAccountButton"
+        ).onclick =
+            openDeactivateAccountModal;
+
+        document.getElementById(
+            "deactivateAccountContentButton"
+        ).onclick =
+            openDeactivateAccountModal;
+
+        document.getElementById(
+            "closeDeactivateAccountModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "deactivateAccountForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById(
+                        "deactivateAccountMessage"
+                    );
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/users/deactivate`,
+                        {
+                            method: "PUT",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    `Bearer ${getToken()}`
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    password:
+                                        document.getElementById(
+                                            "deactivatePassword"
+                                        ).value
+                                })
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        data.message;
+
+                    return;
+
+                }
+
+                message.className =
+                    "form-message success";
+
+                message.textContent =
+                    data.message;
+
+                localStorage.removeItem(
+                    "gamerhubToken"
+                );
+
+                localStorage.removeItem(
+                    "gamerhubUser"
+                );
+
+                setTimeout(
+                    showLandingPage,
+                    1200
+                );
+
+            }
+        );
+
+        /* ==========================
+           MODULE 2 — SERVERS
+        ========================== */
+
+        function openCreateServerModal() {
+
+            closeAllModals();
+
+            document.getElementById(
+                "createServerForm"
+            ).reset();
+
+            clearMessage(
+                document.getElementById(
+                    "createServerMessage"
+                )
+            );
+
+            createServerModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "createServerButton"
+        ).onclick =
+            openCreateServerModal;
+
+        document.getElementById(
+            "emptyCreateServerButton"
+        ).onclick =
+            openCreateServerModal;
+
+        document.getElementById(
+            "closeCreateServerModal"
+        ).onclick =
+            closeAllModals;
+
+        async function loadServers() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/servers`,
+                        {
+                            headers: {
+                                Authorization:
+                                    `Bearer ${getToken()}`
+                            }
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    console.error(
+                        data.message
+                    );
+
+                    return;
+
+                }
+
+                servers =
+                    data.servers || [];
+
+                renderServerRail();
+
+                if (
+                    currentServer &&
+                    servers.some(
+                        server =>
+                            server.id ===
+                            currentServer.id
+                    )
+                ) {
+
+                    await openServer(
+                        currentServer.id
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Load servers error:",
+                    error
+                );
+
+            }
+
+        }
+
+        function renderServerRail() {
+
+            const container =
+                document.getElementById(
+                    "serverRailList"
+                );
+
+            container.innerHTML = "";
+
+            servers.forEach(
+                function (server) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.className =
+                        "server-rail-item";
+
+                    if (
+                        currentServer &&
+                        currentServer.id ===
+                        server.id
+                    ) {
+
+                        button.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                    button.textContent =
+                        getInitials(
+                            server.name
+                        );
+
+                    button.title =
+                        server.name;
+
+                    button.onclick =
+                        function () {
+
+                            openServer(
+                                server.id
+                            );
+
+                        };
+
+                    container.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+        }
+
+        async function openServer(serverId) {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/servers/${serverId}`,
+                        {
+                            headers: {
+                                Authorization:
+                                    `Bearer ${getToken()}`
+                            }
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message
+                    );
+
+                    return;
+
+                }
+
+                currentServer =
+                    data.server;
+
+                currentChannel =
+                    currentServer.channels[0] ||
+                    null;
+
+                renderServerRail();
+                renderCurrentServer();
+
+            } catch (error) {
+
+                alert(
+                    "Could not load this server."
+                );
+
+            }
+
+        }
+
+        function renderCurrentServer() {
+
+            if (!currentServer) {
+                return;
+            }
+
+            document.getElementById(
+                "channelServerName"
+            ).textContent =
+                currentServer.name;
+
+            const createChannelButton =
+                document.getElementById(
+                    "createChannelButton"
+                );
+
+            if (currentServer.isOwner) {
+
+                createChannelButton.classList.remove(
+                    "hidden"
+                );
+
+            } else {
+
+                createChannelButton.classList.add(
+                    "hidden"
+                );
+
+            }
+
+            renderChannels();
+
+            const main =
+                document.getElementById(
+                    "serverMain"
+                );
+
+            main.innerHTML = `
+                <div class="server-content-header">
+
+                    <div>
+                        <h2>
+                            ${escapeHtml(currentServer.name)}
+                        </h2>
+
+                        <p>
+                            ${escapeHtml(
+                                currentServer.description ||
+                                "No server description yet."
+                            )}
+                        </p>
+                    </div>
+
+                    ${
+                        currentServer.isOwner
+                            ? `
+                                <div class="server-action-row">
+
+                                    <button
+                                        class="small-action"
+                                        id="editCurrentServerButton"
+                                    >
+                                        Edit Server
+                                    </button>
+
+                                    <button
+                                        class="small-action danger"
+                                        id="deleteCurrentServerButton"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </div>
+                            `
+                            : ""
+                    }
+
+                </div>
+
+                <div class="server-stats">
+
+                    <div class="server-stat">
+                        <div class="server-stat-value">
+                            ${currentServer.members.length}
+                        </div>
+
+                        <div class="server-stat-label">
+                            Members
+                        </div>
+                    </div>
+
+                    <div class="server-stat">
+                        <div class="server-stat-value">
+                            ${currentServer.channels.length}
+                        </div>
+
+                        <div class="server-stat-label">
+                            Channels
+                        </div>
+                    </div>
+
+                    <div class="server-stat">
+                        <div class="server-stat-value">
+                            ${
+                                currentServer.isOwner
+                                    ? "Owner"
+                                    : "Member"
+                            }
+                        </div>
+
+                        <div class="server-stat-label">
+                            Your Membership
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    class="channel-content-card"
+                    id="channelContentCard"
+                ></div>
+            `;
+
+            if (currentServer.isOwner) {
+
+                document.getElementById(
+                    "editCurrentServerButton"
+                ).onclick =
+                    openEditServerModal;
+
+                document.getElementById(
+                    "deleteCurrentServerButton"
+                ).onclick =
+                    deleteCurrentServer;
+
+            }
+
+            renderChannelContent();
+
+        }
+
+        function renderChannels() {
+
+            const container =
+                document.getElementById(
+                    "channelList"
+                );
+
+            container.innerHTML = "";
+
+            currentServer.channels.forEach(
+                function (channel) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.className =
+                        "channel-list-item";
+
+                    if (
+                        currentChannel &&
+                        currentChannel.id ===
+                        channel.id
+                    ) {
+
+                        button.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                    button.textContent =
+                        `# ${channel.name}`;
+
+                    button.onclick =
+                        function () {
+
+                            currentChannel =
+                                channel;
+
+                            renderChannels();
+                            renderChannelContent();
+
+                        };
+
+                    container.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+        }
+
+        function renderChannelContent() {
+
+            const card =
+                document.getElementById(
+                    "channelContentCard"
+                );
+
+            if (!card) {
+                return;
+            }
+
+            if (!currentChannel) {
+
+                card.innerHTML =
+                    "<p>No channel selected.</p>";
+
+                return;
+
+            }
+
+            card.innerHTML = `
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        gap:20px;
+                        align-items:flex-start;
+                    "
+                >
+
+                    <div>
+
+                        <h3>
+                            # ${escapeHtml(currentChannel.name)}
+                        </h3>
+
+                        <p>
+                            ${
+                                escapeHtml(
+                                    currentChannel.topic ||
+                                    "No channel topic."
+                                )
+                            }
+                        </p>
+
+                        <p style="margin-top:12px">
+                            Type:
+                            <strong>
+                                ${currentChannel.type}
+                            </strong>
+                        </p>
+
+                    </div>
+
+                    ${
+                        currentServer.isOwner
+                            ? `
+                                <div class="server-action-row">
+
+                                    <button
+                                        class="small-action"
+                                        id="editCurrentChannelButton"
+                                    >
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        class="small-action danger"
+                                        id="deleteCurrentChannelButton"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </div>
+                            `
+                            : ""
+                    }
+
+                </div>
+            `;
+
+            if (currentServer.isOwner) {
+
+                document.getElementById(
+                    "editCurrentChannelButton"
+                ).onclick =
+                    openEditChannelModal;
+
+                document.getElementById(
+                    "deleteCurrentChannelButton"
+                ).onclick =
+                    deleteCurrentChannel;
+
+            }
+
+        }
+
+        document.getElementById(
+            "createServerForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById(
+                        "createServerMessage"
+                    );
+
+                const button =
+                    document.getElementById(
+                        "createServerSubmitButton"
+                    );
+
+                clearMessage(message);
+
+                button.disabled = true;
+
+                try {
+
+                    const response =
+                        await fetch(
+                            `${API_URL}/api/servers`,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json",
+
+                                    Authorization:
+                                        `Bearer ${getToken()}`
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        name:
+                                            document.getElementById(
+                                                "createServerName"
+                                            ).value,
+
+                                        description:
+                                            document.getElementById(
+                                                "createServerDescription"
+                                            ).value,
+
+                                        iconUrl:
+                                            document.getElementById(
+                                                "createServerIconUrl"
+                                            ).value
+                                    })
+                            }
+                        );
+
+                    const data =
+                        await response.json();
+
+                    if (!response.ok) {
+
+                        message.className =
+                            "form-message error";
+
+                        message.textContent =
+                            data.message;
+
+                        return;
+
+                    }
+
+                    currentServer =
+                        data.server;
+
+                    closeAllModals();
+
+                    await loadServers();
+
+                    await openServer(
+                        data.server.id
+                    );
+
+                } catch (error) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        "Could not create server.";
+
+                } finally {
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+        function openEditServerModal() {
+
+            if (!currentServer) {
+                return;
+            }
+
+            closeAllModals();
+
+            document.getElementById(
+                "editServerName"
+            ).value =
+                currentServer.name;
+
+            document.getElementById(
+                "editServerDescription"
+            ).value =
+                currentServer.description || "";
+
+            document.getElementById(
+                "editServerIconUrl"
+            ).value =
+                currentServer.iconUrl || "";
+
+            clearMessage(
+                document.getElementById(
+                    "editServerMessage"
+                )
+            );
+
+            editServerModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "closeEditServerModal"
+        ).onclick =
+            closeAllModals;
+
+        document.getElementById(
+            "editServerForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/servers/${currentServer.id}`,
+                        {
+                            method: "PUT",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    `Bearer ${getToken()}`
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    name:
+                                        document.getElementById(
+                                            "editServerName"
+                                        ).value,
+
+                                    description:
+                                        document.getElementById(
+                                            "editServerDescription"
+                                        ).value,
+
+                                    iconUrl:
+                                        document.getElementById(
+                                            "editServerIconUrl"
+                                        ).value
+                                })
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    const message =
+                        document.getElementById(
+                            "editServerMessage"
+                        );
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        data.message;
+
+                    return;
+
+                }
+
+                closeAllModals();
+
+                await loadServers();
+
+                await openServer(
+                    currentServer.id
+                );
+
+            }
+        );
+
+        async function deleteCurrentServer() {
+
+            if (!currentServer) {
+                return;
+            }
+
+            const confirmed =
+                confirm(
+                    `Delete "${currentServer.name}" permanently?`
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/servers/${currentServer.id}`,
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            Authorization:
+                                `Bearer ${getToken()}`
+                        }
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            if (!response.ok) {
+
+                alert(data.message);
+                return;
+
+            }
+
+            currentServer = null;
+            currentChannel = null;
+
+            document.getElementById(
+                "channelServerName"
+            ).textContent =
+                "Select a Server";
+
+            document.getElementById(
+                "channelList"
+            ).innerHTML =
+                "<div style='color:#71798c;font-size:12px'>Select a server to view channels.</div>";
+
+            document.getElementById(
+                "serverMain"
+            ).innerHTML = `
+                <div class="empty-server-state">
+
+                    <div class="empty-server-icon">
+                        🎮
+                    </div>
+
+                    <h2>
+                        Server Deleted
+                    </h2>
+
+                    <p>
+                        Select another server or create
+                        a new GamerHub community.
+                    </p>
+
+                </div>
+            `;
+
+            await loadServers();
+
+        }
+
+        /* ==========================
+           MODULE 2 — CHANNELS
+        ========================== */
+
+        function openCreateChannelModal() {
+
+            if (!currentServer) {
+                return;
+            }
+
+            editingChannelId = null;
+
+            closeAllModals();
+
+            document.getElementById(
+                "channelForm"
+            ).reset();
+
+            document.getElementById(
+                "channelModalTitle"
+            ).textContent =
+                "Create Channel";
+
+            document.getElementById(
+                "channelSubmitButton"
+            ).textContent =
+                "Create Channel";
+
+            clearMessage(
+                document.getElementById(
+                    "channelMessage"
+                )
+            );
+
+            channelModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "createChannelButton"
+        ).onclick =
+            openCreateChannelModal;
+
+        document.getElementById(
+            "closeChannelModal"
+        ).onclick =
+            closeAllModals;
+
+        function openEditChannelModal() {
+
+            if (!currentChannel) {
+                return;
+            }
+
+            editingChannelId =
+                currentChannel.id;
+
+            closeAllModals();
+
+            document.getElementById(
+                "channelModalTitle"
+            ).textContent =
+                "Edit Channel";
+
+            document.getElementById(
+                "channelSubmitButton"
+            ).textContent =
+                "Save Channel";
+
+            document.getElementById(
+                "channelName"
+            ).value =
+                currentChannel.name;
+
+            document.getElementById(
+                "channelTopic"
+            ).value =
+                currentChannel.topic || "";
+
+            document.getElementById(
+                "channelType"
+            ).value =
+                currentChannel.type;
+
+            clearMessage(
+                document.getElementById(
+                    "channelMessage"
+                )
+            );
+
+            channelModal.classList.add(
+                "show"
+            );
+
+        }
+
+        document.getElementById(
+            "channelForm"
+        ).addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById(
+                        "channelMessage"
+                    );
+
+                clearMessage(message);
+
+                const body = {
+                    name:
+                        document.getElementById(
+                            "channelName"
+                        ).value,
+
+                    topic:
+                        document.getElementById(
+                            "channelTopic"
+                        ).value,
+
+                    type:
+                        document.getElementById(
+                            "channelType"
+                        ).value
+                };
+
+                const url =
+                    editingChannelId
+                        ? `${API_URL}/api/channels/${editingChannelId}`
+                        : `${API_URL}/api/channels/server/${currentServer.id}`;
+
+                const method =
+                    editingChannelId
+                        ? "PUT"
+                        : "POST";
+
+                const response =
+                    await fetch(
+                        url,
+                        {
+                            method,
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                Authorization:
+                                    `Bearer ${getToken()}`
+                            },
+
+                            body:
+                                JSON.stringify(body)
+                        }
+                    );
+
+                const data =
+                    await response.json();
+
+                if (!response.ok) {
+
+                    message.className =
+                        "form-message error";
+
+                    message.textContent =
+                        data.message;
+
+                    return;
+
+                }
+
+                const selectedId =
+                    data.channel.id;
+
+                closeAllModals();
+
+                await openServer(
+                    currentServer.id
+                );
+
+                currentChannel =
+                    currentServer.channels.find(
+                        channel =>
+                            channel.id ===
+                            selectedId
+                    ) ||
+                    currentServer.channels[0];
+
+                renderChannels();
+                renderChannelContent();
+
+                editingChannelId = null;
+
+            }
+        );
+
+        async function deleteCurrentChannel() {
+
+            if (!currentChannel) {
+                return;
+            }
+
+            const confirmed =
+                confirm(
+                    `Delete #${currentChannel.name}?`
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/channels/${currentChannel.id}`,
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            Authorization:
+                                `Bearer ${getToken()}`
+                        }
+                    }
+                );
+
+            const data =
+                await response.json();
+
+            if (!response.ok) {
+
+                alert(
+                    data.message
+                );
+
+                return;
+
+            }
+
+            await openServer(
+                currentServer.id
+            );
+
+        }
+
+        /* ESCAPE USER TEXT */
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+
+        }
+
+        /* CLICK OUTSIDE MODALS */
+
+        [
+            registerModal,
+            loginModal,
+            forgotPasswordModal,
+            editProfileModal,
+            changePasswordModal,
+            deactivateAccountModal,
+            createServerModal,
+            editServerModal,
+            channelModal
+        ].forEach(
+            function (modal) {
+
+                modal.addEventListener(
+                    "click",
+                    function (event) {
+
+                        if (
+                            event.target ===
+                            modal
+                        ) {
+
+                            modal.classList.remove(
+                                "show"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+        /* START */
+
+        function startGamerHub() {
+
+            const parameters =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+            const resetToken =
+                parameters.get(
+                    "resetToken"
+                );
+
+            if (resetToken) {
+
+                showLandingPage();
+
+                openResetPasswordModal(
+                    resetToken
+                );
+
+                return;
+
+            }
+
+            loadCurrentUser();
+
+        }
+
+        startGamerHub();
+
+    </script>
+
+</body>
+
+</html>

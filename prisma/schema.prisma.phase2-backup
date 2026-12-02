@@ -1,0 +1,389 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================================================
+// MODULE 1
+// AUTHENTICATION & USER PROFILE
+// ==================================================
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+// ==================================================
+// MODULE 2
+// SERVER & CHANNEL MANAGEMENT
+// ==================================================
+
+enum ChannelType {
+  TEXT
+  ANNOUNCEMENT
+}
+
+enum ChannelNotificationLevel {
+  SERVER_DEFAULT
+  ALL_MESSAGES
+  MENTIONS_ONLY
+  NOTHING
+}
+
+// ==================================================
+// MODULE 3
+// SERVER ROLES & PERMISSIONS
+// ==================================================
+
+enum Permission {
+  ADMINISTRATOR
+  MANAGE_SERVER
+  MANAGE_CHANNELS
+  MANAGE_ROLES
+  MANAGE_MESSAGES
+  PIN_MESSAGES
+}
+
+// ==================================================
+// USER
+// ==================================================
+
+model User {
+  id            String        @id @default(uuid()) @db.Uuid
+  username      String        @unique @db.VarChar(30)
+  email         String        @unique @db.VarChar(255)
+  passwordHash  String        @db.VarChar(255)
+  displayName   String?       @db.VarChar(50)
+  bio           String?       @db.VarChar(500)
+  avatarUrl     String?       @db.VarChar(2048)
+  accountStatus AccountStatus @default(ACTIVE)
+  lastLoginAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  passwordResetTokens PasswordResetToken[]
+
+  ownedServers         Server[]       @relation("ServerOwner")
+  serverMemberships    ServerMember[]
+  createdServerInvites ServerInvite[] @relation("ServerInviteCreator")
+
+  messages         Message[]
+  pinnedMessages   MessagePin[]      @relation("MessagePinnedBy")
+  messageReactions MessageReaction[]
+
+  @@map("users")
+}
+
+// ==================================================
+// PASSWORD RESET TOKEN
+// ==================================================
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+// ==================================================
+// SERVER
+// ==================================================
+
+model Server {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(500)
+  iconUrl     String?  @db.VarChar(2048)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ownerId String @db.Uuid
+  owner   User   @relation("ServerOwner", fields: [ownerId], references: [id])
+
+  members    ServerMember[]
+  channels   Channel[]
+  categories ChannelCategory[]
+  invites    ServerInvite[]
+
+  // Module 3
+  roles Role[]
+
+  @@index([ownerId])
+  @@map("servers")
+}
+
+// ==================================================
+// SERVER MEMBER
+// ==================================================
+
+model ServerMember {
+  id       String   @id @default(uuid()) @db.Uuid
+  joinedAt DateTime @default(now())
+  nickname String?  @db.VarChar(50)
+
+  serverId String @db.Uuid
+  userId   String @db.Uuid
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Module 3
+  roleAssignments ServerMemberRole[]
+
+  // Module 2
+  channelNotificationPreferences ChannelNotificationPreference[]
+
+  @@unique([serverId, userId])
+  @@index([serverId])
+  @@index([userId])
+  @@map("server_members")
+}
+
+// ==================================================
+// MODULE 2
+// SERVER INVITE
+// ==================================================
+
+model ServerInvite {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique @db.VarChar(20)
+  createdAt DateTime @default(now())
+
+  serverId String @db.Uuid
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  createdById String @db.Uuid
+  createdBy   User   @relation("ServerInviteCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([serverId])
+  @@index([createdById])
+  @@map("server_invites")
+}
+
+// ==================================================
+// MODULE 2
+// CHANNEL CATEGORY
+// ==================================================
+
+model ChannelCategory {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(100)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  serverId String @db.Uuid
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  channels Channel[]
+
+  @@index([serverId])
+  @@map("channel_categories")
+}
+
+// ==================================================
+// CHANNEL
+// ==================================================
+
+model Channel {
+  id              String      @id @default(uuid()) @db.Uuid
+  name            String      @db.VarChar(100)
+  topic           String?     @db.VarChar(500)
+  type            ChannelType @default(TEXT)
+  position        Int         @default(0)
+  isRestricted    Boolean     @default(false)
+  slowmodeSeconds Int         @default(0)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  serverId String @db.Uuid
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  categoryId String?          @db.Uuid
+  category   ChannelCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  rolePermissions          ChannelRolePermission[]
+  notificationPreferences ChannelNotificationPreference[]
+  messages                Message[]
+
+  @@unique([serverId, name])
+  @@index([serverId])
+  @@index([categoryId])
+  @@map("channels")
+}
+
+// ==================================================
+// MODULE 2
+// CHANNEL ROLE PERMISSIONS
+// ==================================================
+
+model ChannelRolePermission {
+  id        String   @id @default(uuid()) @db.Uuid
+  canView   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  channelId String  @db.Uuid
+  channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  roleId String @db.Uuid
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, roleId])
+  @@index([channelId])
+  @@index([roleId])
+  @@map("channel_role_permissions")
+}
+
+// ==================================================
+// MODULE 2
+// CHANNEL NOTIFICATION PREFERENCES
+// ==================================================
+
+model ChannelNotificationPreference {
+  id        String                   @id @default(uuid()) @db.Uuid
+  level     ChannelNotificationLevel @default(SERVER_DEFAULT)
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+
+  memberId String       @db.Uuid
+  member   ServerMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  channelId String  @db.Uuid
+  channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, channelId])
+  @@index([memberId])
+  @@index([channelId])
+  @@map("channel_notification_preferences")
+}
+
+// ==================================================
+// MODULE 3
+// SERVER ROLE
+// ==================================================
+
+model Role {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String       @db.VarChar(50)
+  permissions Permission[] @default([])
+  position    Int          @default(0)
+  isDefault   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  serverId String @db.Uuid
+  server   Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+
+  memberAssignments  ServerMemberRole[]
+  channelPermissions ChannelRolePermission[]
+
+  @@unique([serverId, name])
+  @@index([serverId])
+  @@map("roles")
+}
+
+// ==================================================
+// MODULE 3
+// SERVER MEMBER ↔ ROLE
+// ==================================================
+
+model ServerMemberRole {
+  id         String   @id @default(uuid()) @db.Uuid
+  assignedAt DateTime @default(now())
+
+  memberId String @db.Uuid
+  roleId   String @db.Uuid
+
+  member ServerMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  role   Role         @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, roleId])
+  @@index([memberId])
+  @@index([roleId])
+  @@map("server_member_roles")
+}
+
+// ==================================================
+// MODULE 2
+// CHANNEL MESSAGES
+// ==================================================
+
+model Message {
+  id        String    @id @default(uuid()) @db.Uuid
+  content   String    @db.VarChar(2000)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  editedAt  DateTime?
+
+  authorId String @db.Uuid
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  channelId String  @db.Uuid
+  channel   Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  replyToId String?  @db.Uuid
+  replyTo   Message? @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   Message[] @relation("MessageReplies")
+
+  pin       MessagePin?
+  reactions MessageReaction[]
+
+  @@index([channelId, createdAt])
+  @@index([authorId])
+  @@index([replyToId])
+  @@map("messages")
+}
+
+// ==================================================
+// MODULE 2
+// PINNED MESSAGES
+// ==================================================
+
+model MessagePin {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+
+  messageId String  @unique @db.Uuid
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  pinnedById String @db.Uuid
+  pinnedBy   User   @relation("MessagePinnedBy", fields: [pinnedById], references: [id], onDelete: Cascade)
+
+  @@index([pinnedById])
+  @@map("message_pins")
+}
+
+// ==================================================
+// MODULE 2
+// MESSAGE REACTIONS
+// ==================================================
+
+model MessageReaction {
+  id        String   @id @default(uuid()) @db.Uuid
+  emoji     String   @db.VarChar(50)
+  createdAt DateTime @default(now())
+
+  messageId String  @db.Uuid
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId, emoji])
+  @@index([messageId])
+  @@index([userId])
+  @@map("message_reactions")
+}

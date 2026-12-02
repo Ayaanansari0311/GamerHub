@@ -1,0 +1,4517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #080b12;
+            --purple: #7c5cff;
+            --purple-dark: #6043e7;
+            --purple-light: #a392ff;
+            --cyan: #22d3ee;
+            --text: #ffffff;
+            --secondary: #a8b0c2;
+            --muted: #71798c;
+            --border: rgba(255,255,255,0.09);
+            --success: #34d399;
+            --danger: #fb7185;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(124,92,255,0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 25%,
+                    rgba(34,211,238,0.10),
+                    transparent 28%
+                ),
+                var(--background);
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 76px;
+            padding: 0 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(8,11,18,0.84);
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 10px 30px
+                rgba(124,92,255,0.32);
+
+            font-size: 14px;
+        }
+
+        .logo-name {
+            background:
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #c4bbff
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-button {
+            padding: 11px 18px;
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .login-button {
+            color: white;
+            background: transparent;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.14);
+        }
+
+        .register-button {
+            color: white;
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .logout-button {
+            color: #fecdd3;
+
+            background:
+                rgba(251,113,133,0.09);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.22);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* LANDING */
+
+        .hero {
+            min-height: calc(100vh - 76px);
+            padding: 75px 7%;
+
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-left {
+            max-width: 700px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-bottom: 24px;
+            padding: 8px 13px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(124,92,255,0.11);
+
+            border:
+                1px solid
+                rgba(124,92,255,0.25);
+
+            color: #d1cbff;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .green-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: var(--success);
+
+            box-shadow:
+                0 0 12px
+                rgba(52,211,153,0.8);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+
+            font-size:
+                clamp(48px,6vw,82px);
+
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .gradient {
+            background:
+                linear-gradient(
+                    90deg,
+                    #a392ff,
+                    #738cff,
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            max-width: 620px;
+            margin-bottom: 32px;
+
+            color: var(--secondary);
+
+            font-size: 18px;
+            line-height: 1.75;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+
+            margin-bottom: 42px;
+        }
+
+        .hero-button {
+            padding: 15px 23px;
+            border-radius: 12px;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .primary-button {
+            border: none;
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+
+            box-shadow:
+                0 12px 35px
+                rgba(124,92,255,0.30);
+        }
+
+        .secondary-button {
+            color: white;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.11);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .stat-value {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            margin-top: 4px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        /* PREVIEW */
+
+        .preview-container {
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+        }
+
+        .preview-glow {
+            width: 390px;
+            height: 390px;
+
+            position: absolute;
+            top: 50px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(124,92,255,0.30),
+                    transparent 66%
+                );
+
+            filter: blur(35px);
+        }
+
+        .preview-card {
+            width: min(100%,520px);
+            min-height: 470px;
+
+            position: relative;
+            z-index: 2;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(23,29,47,0.96),
+                    rgba(11,15,26,0.98)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0,0,0,0.50);
+        }
+
+        .preview-header {
+            height: 60px;
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.07);
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #454c5e;
+        }
+
+        .preview-header span {
+            color: var(--secondary);
+            font-size: 12px;
+        }
+
+        .preview-body {
+            min-height: 410px;
+
+            display: grid;
+            grid-template-columns:
+                75px 150px 1fr;
+        }
+
+        .servers {
+            padding: 16px 12px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            background:
+                rgba(3,6,12,0.50);
+        }
+
+        .server {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background: #1e2433;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .server.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+        }
+
+        .channels {
+            padding: 20px 14px;
+
+            background:
+                rgba(10,14,24,0.62);
+        }
+
+        .server-title {
+            margin-bottom: 22px;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .channel-heading {
+            margin-bottom: 8px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+        .channel {
+            margin-bottom: 5px;
+            padding: 8px;
+
+            border-radius: 7px;
+
+            color: #8d95a8;
+
+            font-size: 11px;
+        }
+
+        .channel.active {
+            color: white;
+
+            background:
+                rgba(124,92,255,0.15);
+        }
+
+        .chat {
+            padding: 20px;
+        }
+
+        .chat-title {
+            margin-bottom: 24px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .avatar-small {
+            min-width: 34px;
+            height: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .message-name {
+            margin-bottom: 4px;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            color: #929aad;
+
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard {
+            min-height: calc(100vh - 76px);
+
+            padding: 42px 7% 70px;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-heading h2 {
+            font-size: 30px;
+        }
+
+        .dashboard-heading p {
+            margin-top: 8px;
+
+            color: var(--secondary);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns:
+                300px 1fr;
+
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(23,29,47,0.94),
+                    rgba(13,17,29,0.96)
+                );
+
+            border:
+                1px solid var(--border);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.24);
+        }
+
+        .profile-sidebar {
+            padding: 28px;
+
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            box-shadow:
+                0 18px 45px
+                rgba(124,92,255,0.30);
+
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .profile-display-name {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .profile-username {
+            margin-top: 5px;
+
+            color: var(--secondary);
+
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: 15px;
+            padding: 7px 11px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(52,211,153,0.10);
+
+            border:
+                1px solid
+                rgba(52,211,153,0.24);
+
+            color: #a7f3d0;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+
+            margin: 25px 0;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .sidebar-button {
+            width: 100%;
+
+            margin-bottom: 10px;
+            padding: 12px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            text-align: left;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .sidebar-button:hover {
+            background:
+                rgba(124,92,255,0.12);
+        }
+
+        .danger-sidebar-button {
+            color: #fecdd3;
+
+            background:
+                rgba(251,113,133,0.07);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.18);
+        }
+
+        .danger-sidebar-button:hover {
+            background:
+                rgba(251,113,133,0.13);
+        }
+
+        .profile-content {
+            padding: 30px;
+        }
+
+        .profile-content h2 {
+            margin-bottom: 8px;
+
+            font-size: 24px;
+        }
+
+        .profile-content-description {
+            margin-bottom: 27px;
+
+            color: var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 16px;
+        }
+
+        .info-box {
+            padding: 18px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+        }
+
+        .info-label {
+            margin-bottom: 8px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .info-value {
+            color: white;
+
+            font-size: 15px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .bio-box {
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-preview {
+            margin-top: 22px;
+            padding: 22px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(124,92,255,0.09),
+                    rgba(34,211,238,0.04)
+                );
+
+            border:
+                1px solid
+                rgba(124,92,255,0.18);
+        }
+
+        .dashboard-preview h3 {
+            margin-bottom: 8px;
+        }
+
+        .dashboard-preview p {
+            color: var(--secondary);
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .danger-zone {
+            margin-top: 22px;
+            padding: 22px;
+
+            border-radius: 17px;
+
+            background:
+                rgba(251,113,133,0.045);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.20);
+        }
+
+        .danger-zone h3 {
+            margin-bottom: 8px;
+
+            color: #fecdd3;
+        }
+
+        .danger-zone p {
+            color: var(--secondary);
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .danger-button {
+            margin-top: 16px;
+            padding: 11px 16px;
+
+            border-radius: 10px;
+
+            color: #ffffff;
+
+            background:
+                rgba(225,29,72,0.72);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.35);
+
+            font-weight: 700;
+        }
+
+        .danger-button:hover {
+            background:
+                rgba(225,29,72,0.88);
+        }
+
+        /* MODALS */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            z-index: 1000;
+
+            display: none;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background:
+                rgba(2,5,11,0.80);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(100%,470px);
+            max-height: 92vh;
+
+            overflow-y: auto;
+
+            position: relative;
+
+            padding: 32px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(24,30,48,0.99),
+                    rgba(13,17,29,0.99)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 35px 100px
+                rgba(0,0,0,0.65);
+        }
+
+        .danger-modal {
+            border:
+                1px solid
+                rgba(251,113,133,0.28);
+        }
+
+        .close-button {
+            width: 36px;
+            height: 36px;
+
+            position: absolute;
+
+            top: 20px;
+            right: 20px;
+
+            border: none;
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            color: var(--secondary);
+
+            font-size: 20px;
+        }
+
+        .modal-logo {
+            width: 52px;
+            height: 52px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--cyan)
+                );
+
+            font-weight: 800;
+        }
+
+        .danger-logo {
+            background:
+                linear-gradient(
+                    135deg,
+                    #e11d48,
+                    #fb7185
+                );
+        }
+
+        .modal h2 {
+            margin-bottom: 8px;
+
+            font-size: 28px;
+        }
+
+        .modal-description {
+            margin-bottom: 24px;
+
+            color: var(--secondary);
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #c9cfdb;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            color: white;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            resize: vertical;
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color:
+                rgba(124,92,255,0.75);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(124,92,255,0.10);
+        }
+
+        .character-count {
+            margin-top: 5px;
+
+            color: var(--muted);
+
+            text-align: right;
+
+            font-size: 11px;
+        }
+
+        .submit-button {
+            width: 100%;
+
+            margin-top: 7px;
+            padding: 14px;
+
+            border: none;
+            border-radius: 11px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--purple),
+                    var(--purple-dark)
+                );
+
+            font-weight: 700;
+        }
+
+        .danger-submit-button {
+            background:
+                linear-gradient(
+                    135deg,
+                    #e11d48,
+                    #be123c
+                );
+        }
+
+        .submit-button:disabled {
+            opacity: 0.65;
+
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+
+            margin-bottom: 16px;
+            padding: 11px 12px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-message.error {
+            display: block;
+
+            color: #fecdd3;
+
+            background:
+                rgba(251,113,133,0.10);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.24);
+        }
+
+        .form-message.success {
+            display: block;
+
+            color: #a7f3d0;
+
+            background:
+                rgba(52,211,153,0.10);
+
+            border:
+                1px solid
+                rgba(52,211,153,0.24);
+        }
+
+        .form-footer {
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+        .form-link,
+        .forgot-link {
+            color: var(--purple-light);
+
+            cursor: pointer;
+
+            font-weight: 700;
+        }
+
+        .form-link:hover,
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-row {
+            margin-top: -5px;
+            margin-bottom: 17px;
+
+            text-align: right;
+
+            font-size: 12px;
+        }
+
+        .password-note {
+            padding: 12px;
+
+            margin-bottom: 18px;
+
+            border-radius: 10px;
+
+            color: #c7c0ff;
+
+            background:
+                rgba(124,92,255,0.08);
+
+            border:
+                1px solid
+                rgba(124,92,255,0.18);
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .danger-warning {
+            padding: 13px;
+
+            margin-bottom: 18px;
+
+            border-radius: 10px;
+
+            color: #fecdd3;
+
+            background:
+                rgba(251,113,133,0.08);
+
+            border:
+                1px solid
+                rgba(251,113,133,0.20);
+
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .hero-left {
+                margin: auto;
+            }
+
+            .hero-buttons,
+            .stats {
+                justify-content: center;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding: 55px 20px;
+            }
+
+            .preview-body {
+                grid-template-columns:
+                    60px 110px 1fr;
+            }
+
+            .dashboard {
+                padding: 30px 20px 50px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bio-box {
+                grid-column: auto;
+            }
+
+            .modal {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                GH
+            </div>
+
+            <div class="logo-name">
+                GamerHub
+            </div>
+
+        </div>
+
+
+        <div
+            class="nav-actions"
+            id="guestNavActions"
+        >
+
+            <button
+                class="nav-button login-button"
+                id="loginButton"
+            >
+                Login
+            </button>
+
+            <button
+                class="nav-button register-button"
+                id="registerButton"
+            >
+                Join GamerHub
+            </button>
+
+        </div>
+
+
+        <div
+            class="nav-actions hidden"
+            id="userNavActions"
+        >
+
+            <button
+                class="nav-button logout-button"
+                id="logoutButton"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- LANDING PAGE -->
+
+    <main
+        class="hero"
+        id="landingPage"
+    >
+
+        <section class="hero-left">
+
+            <div class="badge">
+
+                <div class="green-dot"></div>
+
+                Built for gamers. Powered by community.
+
+            </div>
+
+
+            <h1>
+
+                Where gamers
+
+                <span class="gradient">
+                    connect,
+                    compete &
+                    belong.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                GamerHub brings gaming communities,
+                friends, conversations, game libraries,
+                lobbies, achievements and competition
+                together in one connected platform.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="hero-button primary-button"
+                    id="heroRegisterButton"
+                >
+                    Create Free Account
+                </button>
+
+                <button
+                    class="hero-button secondary-button"
+                    id="heroLoginButton"
+                >
+                    Login to GamerHub
+                </button>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div>
+                    <div class="stat-value">
+                        12
+                    </div>
+
+                    <div class="stat-label">
+                        Integrated Modules
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stat-value">
+                        Cloud
+                    </div>
+
+                    <div class="stat-label">
+                        PostgreSQL Database
+                    </div>
+                </div>
+
+                <div>
+                    <div class="stat-value">
+                        Secure
+                    </div>
+
+                    <div class="stat-label">
+                        JWT Authentication
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="preview-container">
+
+            <div class="preview-glow"></div>
+
+
+            <div class="preview-card">
+
+                <div class="preview-header">
+
+                    <div class="dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+
+                    <span>
+                        GamerHub Arena
+                    </span>
+
+                    <div></div>
+
+                </div>
+
+
+                <div class="preview-body">
+
+                    <div class="servers">
+
+                        <div class="server active">
+                            GH
+                        </div>
+
+                        <div class="server">
+                            G
+                        </div>
+
+                        <div class="server">
+                            R
+                        </div>
+
+                        <div class="server">
+                            +
+                        </div>
+
+                    </div>
+
+
+                    <div class="channels">
+
+                        <div class="server-title">
+                            Gaming Arena
+                        </div>
+
+                        <div class="channel-heading">
+                            Channels
+                        </div>
+
+                        <div class="channel active">
+                            # general
+                        </div>
+
+                        <div class="channel">
+                            # gaming
+                        </div>
+
+                        <div class="channel">
+                            # lobbies
+                        </div>
+
+                        <div class="channel">
+                            # reviews
+                        </div>
+
+                    </div>
+
+
+                    <div class="chat">
+
+                        <div class="chat-title">
+                            # general
+                        </div>
+
+                        <div class="message">
+
+                            <div class="avatar-small">
+                                A
+                            </div>
+
+                            <div>
+
+                                <div class="message-name">
+                                    Ayaan
+                                </div>
+
+                                <div class="message-text">
+                                    Anyone ready for a match tonight?
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="message">
+
+                            <div class="avatar-small">
+                                R
+                            </div>
+
+                            <div>
+
+                                <div class="message-name">
+                                    Raven
+                                </div>
+
+                                <div class="message-text">
+                                    I'm in. Let's create a lobby!
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- DASHBOARD -->
+
+    <main
+        class="dashboard hidden"
+        id="dashboardPage"
+    >
+
+        <div class="dashboard-heading">
+
+            <h2>
+                Welcome to GamerHub
+            </h2>
+
+            <p>
+                Manage your GamerHub identity and account.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <section
+                class="dashboard-card profile-sidebar"
+            >
+
+                <div
+                    class="profile-avatar"
+                    id="dashboardAvatar"
+                >
+                    GH
+                </div>
+
+
+                <div
+                    class="profile-display-name"
+                    id="dashboardDisplayName"
+                >
+                    Gamer
+                </div>
+
+
+                <div
+                    class="profile-username"
+                    id="dashboardUsername"
+                >
+                    @username
+                </div>
+
+
+                <div class="status-badge">
+
+                    <div class="green-dot"></div>
+
+                    <span id="dashboardStatus">
+                        ACTIVE
+                    </span>
+
+                </div>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <button
+                    class="sidebar-button"
+                    id="editProfileButton"
+                >
+                    ✏️ Edit Profile
+                </button>
+
+
+                <button
+                    class="sidebar-button"
+                    id="changePasswordButton"
+                >
+                    🔐 Change Password
+                </button>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <button
+                    class="sidebar-button danger-sidebar-button"
+                    id="deactivateAccountButton"
+                >
+                    ⚠️ Deactivate Account
+                </button>
+
+            </section>
+
+
+            <section
+                class="dashboard-card profile-content"
+            >
+
+                <h2>
+                    My Profile
+                </h2>
+
+                <p class="profile-content-description">
+                    Your GamerHub account information.
+                </p>
+
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Display Name
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileDisplayName"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Username
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileUsername"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Email Address
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileEmail"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <div class="info-label">
+                            Account Status
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileStatus"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box bio-box">
+
+                        <div class="info-label">
+                            Bio
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileBio"
+                        >
+                            No bio added yet.
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box bio-box">
+
+                        <div class="info-label">
+                            Avatar URL
+                        </div>
+
+                        <div
+                            class="info-value"
+                            id="profileAvatarUrl"
+                        >
+                            No avatar URL added.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-preview">
+
+                    <h3>
+                        Your GamerHub identity
+                    </h3>
+
+                    <p>
+                        This account will later connect to
+                        servers, friends, game libraries,
+                        lobbies, achievements, statistics,
+                        moderation and the other GamerHub
+                        modules.
+                    </p>
+
+                </div>
+
+
+                <div class="danger-zone">
+
+                    <h3>
+                        Danger Zone
+                    </h3>
+
+                    <p>
+                        Deactivating your account will prevent
+                        you from logging in or accessing protected
+                        GamerHub features. Your password is required
+                        before the action can be completed.
+                    </p>
+
+                    <button
+                        class="danger-button"
+                        id="deactivateAccountContentButton"
+                    >
+                        Deactivate My Account
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- REGISTER MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="registerModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeRegisterModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                GH
+            </div>
+
+            <h2>
+                Join GamerHub
+            </h2>
+
+            <p class="modal-description">
+                Create your gaming identity and join
+                the GamerHub community.
+            </p>
+
+            <div
+                class="form-message"
+                id="registerMessage"
+            ></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Username
+                    </label>
+
+                    <input
+                        id="registerUsername"
+                        type="text"
+                        maxlength="30"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Display Name
+                    </label>
+
+                    <input
+                        id="registerDisplayName"
+                        type="text"
+                        maxlength="50"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        id="registerEmail"
+                        type="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="registerPassword"
+                        type="password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="registerSubmitButton"
+                    type="submit"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                Already have an account?
+
+                <span
+                    class="form-link"
+                    id="registerToLogin"
+                >
+                    Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="loginModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeLoginModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                GH
+            </div>
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p class="modal-description">
+                Login to continue to your GamerHub account.
+            </p>
+
+            <div
+                class="form-message"
+                id="loginMessage"
+            ></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="forgot-row">
+
+                    <span
+                        class="forgot-link"
+                        id="forgotPasswordLink"
+                    >
+                        Forgot Password?
+                    </span>
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="loginSubmitButton"
+                    type="submit"
+                >
+                    Login to GamerHub
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                New to GamerHub?
+
+                <span
+                    class="form-link"
+                    id="loginToRegister"
+                >
+                    Create Account
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORGOT PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="forgotPasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeForgotPasswordModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                🔑
+            </div>
+
+            <h2>
+                Forgot Password?
+            </h2>
+
+            <p class="modal-description">
+                Enter the email address connected to your
+                GamerHub account. If an active account
+                exists, reset instructions will be generated.
+            </p>
+
+            <div
+                class="form-message"
+                id="forgotPasswordMessage"
+            ></div>
+
+            <form id="forgotPasswordForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        id="forgotPasswordEmail"
+                        type="email"
+                        autocomplete="email"
+                        placeholder="you@example.com"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="forgotPasswordSubmitButton"
+                    type="submit"
+                >
+                    Send Reset Instructions
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                Remember your password?
+
+                <span
+                    class="form-link"
+                    id="forgotToLogin"
+                >
+                    Back to Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESET PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="resetPasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeResetPasswordModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                🛡️
+            </div>
+
+            <h2>
+                Reset Password
+            </h2>
+
+            <p class="modal-description">
+                Create a new password for your GamerHub
+                account.
+            </p>
+
+            <div class="password-note">
+                Your new password must contain at least
+                8 characters. This reset link can only
+                be used once.
+            </div>
+
+            <div
+                class="form-message"
+                id="resetPasswordMessage"
+            ></div>
+
+            <form id="resetPasswordForm">
+
+                <div class="form-group">
+
+                    <label>
+                        New Password
+                    </label>
+
+                    <input
+                        id="resetNewPassword"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        id="resetConfirmPassword"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="resetPasswordSubmitButton"
+                    type="submit"
+                >
+                    Reset Password
+                </button>
+
+            </form>
+
+            <div class="form-footer">
+
+                <span
+                    class="form-link"
+                    id="resetToLogin"
+                >
+                    Back to Login
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="editProfileModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeEditProfileModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                ✏️
+            </div>
+
+            <h2>
+                Edit Profile
+            </h2>
+
+            <p class="modal-description">
+                Customize how your GamerHub profile appears.
+            </p>
+
+            <div
+                class="form-message"
+                id="editProfileMessage"
+            ></div>
+
+            <form id="editProfileForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Display Name
+                    </label>
+
+                    <input
+                        id="editDisplayName"
+                        type="text"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Bio
+                    </label>
+
+                    <textarea
+                        id="editBio"
+                        maxlength="500"
+                        placeholder="Tell the GamerHub community about yourself..."
+                    ></textarea>
+
+                    <div
+                        class="character-count"
+                        id="bioCharacterCount"
+                    >
+                        0 / 500
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Avatar URL
+                    </label>
+
+                    <input
+                        id="editAvatarUrl"
+                        type="text"
+                        placeholder="https://example.com/avatar.png"
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="editProfileSubmitButton"
+                    type="submit"
+                >
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHANGE PASSWORD MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="changePasswordModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="close-button"
+                id="closeChangePasswordModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo">
+                🔐
+            </div>
+
+            <h2>
+                Change Password
+            </h2>
+
+            <p class="modal-description">
+                Protect your GamerHub account with a
+                new password.
+            </p>
+
+            <div class="password-note">
+                You must enter your current password.
+                Your new password must contain at least
+                8 characters.
+            </div>
+
+            <div
+                class="form-message"
+                id="changePasswordMessage"
+            ></div>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Current Password
+                    </label>
+
+                    <input
+                        id="currentPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        New Password
+                    </label>
+
+                    <input
+                        id="newPassword"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        id="confirmNewPassword"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button"
+                    id="changePasswordSubmitButton"
+                    type="submit"
+                >
+                    Change Password
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- DEACTIVATE ACCOUNT MODAL -->
+
+    <div
+        class="modal-overlay"
+        id="deactivateAccountModal"
+    >
+
+        <div class="modal danger-modal">
+
+            <button
+                class="close-button"
+                id="closeDeactivateAccountModal"
+                type="button"
+            >
+                ×
+            </button>
+
+            <div class="modal-logo danger-logo">
+                ⚠️
+            </div>
+
+            <h2>
+                Deactivate Account
+            </h2>
+
+            <p class="modal-description">
+                Confirm your password before deactivating
+                your GamerHub account.
+            </p>
+
+            <div class="danger-warning">
+                After deactivation, this account will no
+                longer be able to login or use protected
+                GamerHub features. This action requires
+                your current password.
+            </div>
+
+            <div
+                class="form-message"
+                id="deactivateAccountMessage"
+            ></div>
+
+            <form id="deactivateAccountForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Current Password
+                    </label>
+
+                    <input
+                        id="deactivatePassword"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="submit-button danger-submit-button"
+                    id="deactivateAccountSubmitButton"
+                    type="submit"
+                >
+                    Deactivate My Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const API_URL =
+            "http://localhost:3000";
+
+
+        let currentUser = null;
+
+        let currentResetToken = null;
+
+
+        const landingPage =
+            document.getElementById(
+                "landingPage"
+            );
+
+
+        const dashboardPage =
+            document.getElementById(
+                "dashboardPage"
+            );
+
+
+        const guestNavActions =
+            document.getElementById(
+                "guestNavActions"
+            );
+
+
+        const userNavActions =
+            document.getElementById(
+                "userNavActions"
+            );
+
+
+        const registerModal =
+            document.getElementById(
+                "registerModal"
+            );
+
+
+        const loginModal =
+            document.getElementById(
+                "loginModal"
+            );
+
+
+        const forgotPasswordModal =
+            document.getElementById(
+                "forgotPasswordModal"
+            );
+
+
+        const resetPasswordModal =
+            document.getElementById(
+                "resetPasswordModal"
+            );
+
+
+        const editProfileModal =
+            document.getElementById(
+                "editProfileModal"
+            );
+
+
+        const changePasswordModal =
+            document.getElementById(
+                "changePasswordModal"
+            );
+
+
+        const deactivateAccountModal =
+            document.getElementById(
+                "deactivateAccountModal"
+            );
+
+
+        const registerMessage =
+            document.getElementById(
+                "registerMessage"
+            );
+
+
+        const loginMessage =
+            document.getElementById(
+                "loginMessage"
+            );
+
+
+        const forgotPasswordMessage =
+            document.getElementById(
+                "forgotPasswordMessage"
+            );
+
+
+        const resetPasswordMessage =
+            document.getElementById(
+                "resetPasswordMessage"
+            );
+
+
+        const editProfileMessage =
+            document.getElementById(
+                "editProfileMessage"
+            );
+
+
+        const changePasswordMessage =
+            document.getElementById(
+                "changePasswordMessage"
+            );
+
+
+        const deactivateAccountMessage =
+            document.getElementById(
+                "deactivateAccountMessage"
+            );
+
+
+        function clearMessage(element) {
+
+            element.className =
+                "form-message";
+
+            element.textContent =
+                "";
+
+        }
+
+
+        function closeAllModals() {
+
+            registerModal.classList.remove(
+                "show"
+            );
+
+            loginModal.classList.remove(
+                "show"
+            );
+
+            forgotPasswordModal.classList.remove(
+                "show"
+            );
+
+            resetPasswordModal.classList.remove(
+                "show"
+            );
+
+            editProfileModal.classList.remove(
+                "show"
+            );
+
+            changePasswordModal.classList.remove(
+                "show"
+            );
+
+            deactivateAccountModal.classList.remove(
+                "show"
+            );
+
+        }
+
+
+        function removeResetTokenFromUrl() {
+
+            const cleanUrl =
+                window.location.pathname;
+
+
+            window.history.replaceState(
+                {},
+                document.title,
+                cleanUrl
+            );
+
+        }
+
+
+        function openRegisterModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                registerMessage
+            );
+
+            registerModal.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function openLoginModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                loginMessage
+            );
+
+            loginModal.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function openForgotPasswordModal() {
+
+            closeAllModals();
+
+            clearMessage(
+                forgotPasswordMessage
+            );
+
+            document
+                .getElementById(
+                    "forgotPasswordForm"
+                )
+                .reset();
+
+            forgotPasswordModal.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function openResetPasswordModal(token) {
+
+            currentResetToken =
+                token;
+
+            closeAllModals();
+
+            clearMessage(
+                resetPasswordMessage
+            );
+
+            document
+                .getElementById(
+                    "resetPasswordForm"
+                )
+                .reset();
+
+            resetPasswordModal.classList.add(
+                "show"
+            );
+
+        }
+
+
+        function leaveResetPasswordFlow() {
+
+            currentResetToken =
+                null;
+
+            removeResetTokenFromUrl();
+
+            openLoginModal();
+
+        }
+
+
+        function getInitials(user) {
+
+            const name =
+                user.displayName ||
+                user.username ||
+                "GH";
+
+
+            const pieces =
+                name
+                    .trim()
+                    .split(" ");
+
+
+            if (pieces.length === 1) {
+
+                return pieces[0]
+                    .substring(0,2)
+                    .toUpperCase();
+
+            }
+
+
+            return (
+                pieces[0][0] +
+                pieces[1][0]
+            ).toUpperCase();
+
+        }
+
+
+        function displayUser(user) {
+
+            currentUser =
+                user;
+
+
+            const displayName =
+                user.displayName ||
+                user.username;
+
+
+            document.getElementById(
+                "dashboardAvatar"
+            ).textContent =
+                getInitials(user);
+
+
+            document.getElementById(
+                "dashboardDisplayName"
+            ).textContent =
+                displayName;
+
+
+            document.getElementById(
+                "dashboardUsername"
+            ).textContent =
+                `@${user.username}`;
+
+
+            document.getElementById(
+                "dashboardStatus"
+            ).textContent =
+                user.accountStatus;
+
+
+            document.getElementById(
+                "profileDisplayName"
+            ).textContent =
+                displayName;
+
+
+            document.getElementById(
+                "profileUsername"
+            ).textContent =
+                user.username;
+
+
+            document.getElementById(
+                "profileEmail"
+            ).textContent =
+                user.email;
+
+
+            document.getElementById(
+                "profileStatus"
+            ).textContent =
+                user.accountStatus;
+
+
+            document.getElementById(
+                "profileBio"
+            ).textContent =
+                user.bio ||
+                "No bio added yet.";
+
+
+            document.getElementById(
+                "profileAvatarUrl"
+            ).textContent =
+                user.avatarUrl ||
+                "No avatar URL added.";
+
+        }
+
+
+        function showDashboard(user) {
+
+            displayUser(
+                user
+            );
+
+
+            landingPage.classList.add(
+                "hidden"
+            );
+
+
+            dashboardPage.classList.remove(
+                "hidden"
+            );
+
+
+            guestNavActions.classList.add(
+                "hidden"
+            );
+
+
+            userNavActions.classList.remove(
+                "hidden"
+            );
+
+
+            closeAllModals();
+
+        }
+
+
+        function showLandingPage() {
+
+            dashboardPage.classList.add(
+                "hidden"
+            );
+
+
+            landingPage.classList.remove(
+                "hidden"
+            );
+
+
+            userNavActions.classList.add(
+                "hidden"
+            );
+
+
+            guestNavActions.classList.remove(
+                "hidden"
+            );
+
+
+            currentUser =
+                null;
+
+
+            closeAllModals();
+
+        }
+
+
+        async function loadCurrentUser() {
+
+            const token =
+                localStorage.getItem(
+                    "gamerhubToken"
+                );
+
+
+            if (!token) {
+
+                showLandingPage();
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/users/me`,
+                        {
+                            headers: {
+                                Authorization:
+                                    `Bearer ${token}`
+                            }
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    localStorage.removeItem(
+                        "gamerhubToken"
+                    );
+
+
+                    localStorage.removeItem(
+                        "gamerhubUser"
+                    );
+
+
+                    showLandingPage();
+
+                    return;
+
+                }
+
+
+                localStorage.setItem(
+                    "gamerhubUser",
+                    JSON.stringify(
+                        data.user
+                    )
+                );
+
+
+                showDashboard(
+                    data.user
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Load user error:",
+                    error
+                );
+
+
+                showLandingPage();
+
+            }
+
+        }
+
+
+        /* OPEN AUTH MODALS */
+
+        document
+            .getElementById(
+                "registerButton"
+            )
+            .addEventListener(
+                "click",
+                openRegisterModal
+            );
+
+
+        document
+            .getElementById(
+                "heroRegisterButton"
+            )
+            .addEventListener(
+                "click",
+                openRegisterModal
+            );
+
+
+        document
+            .getElementById(
+                "loginButton"
+            )
+            .addEventListener(
+                "click",
+                openLoginModal
+            );
+
+
+        document
+            .getElementById(
+                "heroLoginButton"
+            )
+            .addEventListener(
+                "click",
+                openLoginModal
+            );
+
+
+        document
+            .getElementById(
+                "registerToLogin"
+            )
+            .addEventListener(
+                "click",
+                openLoginModal
+            );
+
+
+        document
+            .getElementById(
+                "loginToRegister"
+            )
+            .addEventListener(
+                "click",
+                openRegisterModal
+            );
+
+
+        document
+            .getElementById(
+                "forgotPasswordLink"
+            )
+            .addEventListener(
+                "click",
+                openForgotPasswordModal
+            );
+
+
+        document
+            .getElementById(
+                "forgotToLogin"
+            )
+            .addEventListener(
+                "click",
+                openLoginModal
+            );
+
+
+        document
+            .getElementById(
+                "closeRegisterModal"
+            )
+            .addEventListener(
+                "click",
+                closeAllModals
+            );
+
+
+        document
+            .getElementById(
+                "closeLoginModal"
+            )
+            .addEventListener(
+                "click",
+                closeAllModals
+            );
+
+
+        document
+            .getElementById(
+                "closeForgotPasswordModal"
+            )
+            .addEventListener(
+                "click",
+                closeAllModals
+            );
+
+
+        /* REGISTER */
+
+        document
+            .getElementById(
+                "registerForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const button =
+                        document.getElementById(
+                            "registerSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Creating Account...";
+
+
+                    clearMessage(
+                        registerMessage
+                    );
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/auth/register`,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            username:
+                                                document
+                                                    .getElementById(
+                                                        "registerUsername"
+                                                    )
+                                                    .value,
+
+                                            displayName:
+                                                document
+                                                    .getElementById(
+                                                        "registerDisplayName"
+                                                    )
+                                                    .value,
+
+                                            email:
+                                                document
+                                                    .getElementById(
+                                                        "registerEmail"
+                                                    )
+                                                    .value,
+
+                                            password:
+                                                document
+                                                    .getElementById(
+                                                        "registerPassword"
+                                                    )
+                                                    .value
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            registerMessage.className =
+                                "form-message error";
+
+
+                            registerMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        localStorage.setItem(
+                            "gamerhubToken",
+                            data.token
+                        );
+
+
+                        localStorage.setItem(
+                            "gamerhubUser",
+                            JSON.stringify(
+                                data.user
+                            )
+                        );
+
+
+                        document
+                            .getElementById(
+                                "registerForm"
+                            )
+                            .reset();
+
+
+                        showDashboard(
+                            data.user
+                        );
+
+
+                    } catch (error) {
+
+                        registerMessage.className =
+                            "form-message error";
+
+
+                        registerMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Create Account";
+
+                    }
+
+                }
+            );
+
+
+        /* LOGIN */
+
+        document
+            .getElementById(
+                "loginForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const button =
+                        document.getElementById(
+                            "loginSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Logging In...";
+
+
+                    clearMessage(
+                        loginMessage
+                    );
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/auth/login`,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            email:
+                                                document
+                                                    .getElementById(
+                                                        "loginEmail"
+                                                    )
+                                                    .value,
+
+                                            password:
+                                                document
+                                                    .getElementById(
+                                                        "loginPassword"
+                                                    )
+                                                    .value
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            loginMessage.className =
+                                "form-message error";
+
+
+                            loginMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        localStorage.setItem(
+                            "gamerhubToken",
+                            data.token
+                        );
+
+
+                        localStorage.setItem(
+                            "gamerhubUser",
+                            JSON.stringify(
+                                data.user
+                            )
+                        );
+
+
+                        document
+                            .getElementById(
+                                "loginForm"
+                            )
+                            .reset();
+
+
+                        showDashboard(
+                            data.user
+                        );
+
+
+                    } catch (error) {
+
+                        loginMessage.className =
+                            "form-message error";
+
+
+                        loginMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Login to GamerHub";
+
+                    }
+
+                }
+            );
+
+
+        /* FORGOT PASSWORD */
+
+        document
+            .getElementById(
+                "forgotPasswordForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const button =
+                        document.getElementById(
+                            "forgotPasswordSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Sending...";
+
+
+                    clearMessage(
+                        forgotPasswordMessage
+                    );
+
+
+                    try {
+
+                        const email =
+                            document
+                                .getElementById(
+                                    "forgotPasswordEmail"
+                                )
+                                .value;
+
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/auth/forgot-password`,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            email:
+                                                email
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            forgotPasswordMessage.className =
+                                "form-message error";
+
+
+                            forgotPasswordMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        forgotPasswordMessage.className =
+                            "form-message success";
+
+
+                        forgotPasswordMessage.textContent =
+                            data.message;
+
+
+                        document
+                            .getElementById(
+                                "forgotPasswordForm"
+                            )
+                            .reset();
+
+
+                    } catch (error) {
+
+                        forgotPasswordMessage.className =
+                            "form-message error";
+
+
+                        forgotPasswordMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Send Reset Instructions";
+
+                    }
+
+                }
+            );
+
+
+        /* RESET PASSWORD */
+
+        document
+            .getElementById(
+                "resetPasswordForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    clearMessage(
+                        resetPasswordMessage
+                    );
+
+
+                    const newPassword =
+                        document
+                            .getElementById(
+                                "resetNewPassword"
+                            )
+                            .value;
+
+
+                    const confirmPassword =
+                        document
+                            .getElementById(
+                                "resetConfirmPassword"
+                            )
+                            .value;
+
+
+                    if (
+                        newPassword !==
+                        confirmPassword
+                    ) {
+
+                        resetPasswordMessage.className =
+                            "form-message error";
+
+
+                        resetPasswordMessage.textContent =
+                            "New password and confirmation do not match.";
+
+
+                        return;
+
+                    }
+
+
+                    if (!currentResetToken) {
+
+                        resetPasswordMessage.className =
+                            "form-message error";
+
+
+                        resetPasswordMessage.textContent =
+                            "This password reset link is invalid or has expired.";
+
+
+                        return;
+
+                    }
+
+
+                    const button =
+                        document.getElementById(
+                            "resetPasswordSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Resetting Password...";
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/auth/reset-password`,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            token:
+                                                currentResetToken,
+
+                                            newPassword:
+                                                newPassword
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            resetPasswordMessage.className =
+                                "form-message error";
+
+
+                            resetPasswordMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        localStorage.removeItem(
+                            "gamerhubToken"
+                        );
+
+
+                        localStorage.removeItem(
+                            "gamerhubUser"
+                        );
+
+
+                        currentUser =
+                            null;
+
+
+                        currentResetToken =
+                            null;
+
+
+                        removeResetTokenFromUrl();
+
+
+                        document
+                            .getElementById(
+                                "resetPasswordForm"
+                            )
+                            .reset();
+
+
+                        resetPasswordMessage.className =
+                            "form-message success";
+
+
+                        resetPasswordMessage.textContent =
+                            "Password reset successfully. You can now login with your new password.";
+
+
+                    } catch (error) {
+
+                        resetPasswordMessage.className =
+                            "form-message error";
+
+
+                        resetPasswordMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Reset Password";
+
+                    }
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "resetToLogin"
+            )
+            .addEventListener(
+                "click",
+                leaveResetPasswordFlow
+            );
+
+
+        document
+            .getElementById(
+                "closeResetPasswordModal"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    currentResetToken =
+                        null;
+
+
+                    removeResetTokenFromUrl();
+
+
+                    resetPasswordModal.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        /* LOGOUT */
+
+        document
+            .getElementById(
+                "logoutButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    localStorage.removeItem(
+                        "gamerhubToken"
+                    );
+
+
+                    localStorage.removeItem(
+                        "gamerhubUser"
+                    );
+
+
+                    showLandingPage();
+
+                }
+            );
+
+
+        /* EDIT PROFILE */
+
+        const editBio =
+            document.getElementById(
+                "editBio"
+            );
+
+
+        function updateBioCount() {
+
+            document.getElementById(
+                "bioCharacterCount"
+            ).textContent =
+                `${editBio.value.length} / 500`;
+
+        }
+
+
+        editBio.addEventListener(
+            "input",
+            updateBioCount
+        );
+
+
+        document
+            .getElementById(
+                "editProfileButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    if (!currentUser) {
+                        return;
+                    }
+
+
+                    clearMessage(
+                        editProfileMessage
+                    );
+
+
+                    document.getElementById(
+                        "editDisplayName"
+                    ).value =
+                        currentUser.displayName ||
+                        currentUser.username;
+
+
+                    document.getElementById(
+                        "editBio"
+                    ).value =
+                        currentUser.bio || "";
+
+
+                    document.getElementById(
+                        "editAvatarUrl"
+                    ).value =
+                        currentUser.avatarUrl || "";
+
+
+                    updateBioCount();
+
+
+                    editProfileModal.classList.add(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "closeEditProfileModal"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    editProfileModal.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "editProfileForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const token =
+                        localStorage.getItem(
+                            "gamerhubToken"
+                        );
+
+
+                    if (!token) {
+
+                        showLandingPage();
+
+                        return;
+
+                    }
+
+
+                    const button =
+                        document.getElementById(
+                            "editProfileSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Saving Profile...";
+
+
+                    clearMessage(
+                        editProfileMessage
+                    );
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/users/me`,
+                                {
+                                    method: "PUT",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json",
+
+                                        Authorization:
+                                            `Bearer ${token}`
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            displayName:
+                                                document
+                                                    .getElementById(
+                                                        "editDisplayName"
+                                                    )
+                                                    .value,
+
+                                            bio:
+                                                document
+                                                    .getElementById(
+                                                        "editBio"
+                                                    )
+                                                    .value,
+
+                                            avatarUrl:
+                                                document
+                                                    .getElementById(
+                                                        "editAvatarUrl"
+                                                    )
+                                                    .value
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            editProfileMessage.className =
+                                "form-message error";
+
+
+                            editProfileMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        currentUser =
+                            data.user;
+
+
+                        localStorage.setItem(
+                            "gamerhubUser",
+                            JSON.stringify(
+                                data.user
+                            )
+                        );
+
+
+                        displayUser(
+                            data.user
+                        );
+
+
+                        editProfileMessage.className =
+                            "form-message success";
+
+
+                        editProfileMessage.textContent =
+                            "Profile updated successfully!";
+
+
+                    } catch (error) {
+
+                        editProfileMessage.className =
+                            "form-message error";
+
+
+                        editProfileMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Save Profile";
+
+                    }
+
+                }
+            );
+
+
+        /* CHANGE PASSWORD */
+
+        document
+            .getElementById(
+                "changePasswordButton"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    clearMessage(
+                        changePasswordMessage
+                    );
+
+
+                    document
+                        .getElementById(
+                            "changePasswordForm"
+                        )
+                        .reset();
+
+
+                    changePasswordModal.classList.add(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "closeChangePasswordModal"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    changePasswordModal.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "changePasswordForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const token =
+                        localStorage.getItem(
+                            "gamerhubToken"
+                        );
+
+
+                    if (!token) {
+
+                        showLandingPage();
+
+                        return;
+
+                    }
+
+
+                    const currentPassword =
+                        document.getElementById(
+                            "currentPassword"
+                        ).value;
+
+
+                    const newPassword =
+                        document.getElementById(
+                            "newPassword"
+                        ).value;
+
+
+                    const confirmNewPassword =
+                        document.getElementById(
+                            "confirmNewPassword"
+                        ).value;
+
+
+                    clearMessage(
+                        changePasswordMessage
+                    );
+
+
+                    if (
+                        newPassword !==
+                        confirmNewPassword
+                    ) {
+
+                        changePasswordMessage.className =
+                            "form-message error";
+
+
+                        changePasswordMessage.textContent =
+                            "New password and confirmation do not match.";
+
+
+                        return;
+
+                    }
+
+
+                    const button =
+                        document.getElementById(
+                            "changePasswordSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Changing Password...";
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/users/change-password`,
+                                {
+                                    method: "PUT",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json",
+
+                                        Authorization:
+                                            `Bearer ${token}`
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            currentPassword:
+                                                currentPassword,
+
+                                            newPassword:
+                                                newPassword
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            changePasswordMessage.className =
+                                "form-message error";
+
+
+                            changePasswordMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        changePasswordMessage.className =
+                            "form-message success";
+
+
+                        changePasswordMessage.textContent =
+                            "Password changed successfully!";
+
+
+                        document
+                            .getElementById(
+                                "changePasswordForm"
+                            )
+                            .reset();
+
+
+                    } catch (error) {
+
+                        changePasswordMessage.className =
+                            "form-message error";
+
+
+                        changePasswordMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Change Password";
+
+                    }
+
+                }
+            );
+
+
+        /* DEACTIVATE ACCOUNT */
+
+        function openDeactivateAccountModal() {
+
+            clearMessage(
+                deactivateAccountMessage
+            );
+
+
+            document
+                .getElementById(
+                    "deactivateAccountForm"
+                )
+                .reset();
+
+
+            deactivateAccountModal.classList.add(
+                "show"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "deactivateAccountButton"
+            )
+            .addEventListener(
+                "click",
+                openDeactivateAccountModal
+            );
+
+
+        document
+            .getElementById(
+                "deactivateAccountContentButton"
+            )
+            .addEventListener(
+                "click",
+                openDeactivateAccountModal
+            );
+
+
+        document
+            .getElementById(
+                "closeDeactivateAccountModal"
+            )
+            .addEventListener(
+                "click",
+                function () {
+
+                    deactivateAccountModal.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "deactivateAccountForm"
+            )
+            .addEventListener(
+                "submit",
+                async function (event) {
+
+                    event.preventDefault();
+
+
+                    const token =
+                        localStorage.getItem(
+                            "gamerhubToken"
+                        );
+
+
+                    if (!token) {
+
+                        showLandingPage();
+
+                        return;
+
+                    }
+
+
+                    const password =
+                        document
+                            .getElementById(
+                                "deactivatePassword"
+                            )
+                            .value;
+
+
+                    const button =
+                        document.getElementById(
+                            "deactivateAccountSubmitButton"
+                        );
+
+
+                    button.disabled =
+                        true;
+
+
+                    button.textContent =
+                        "Deactivating...";
+
+
+                    clearMessage(
+                        deactivateAccountMessage
+                    );
+
+
+                    try {
+
+                        const response =
+                            await fetch(
+                                `${API_URL}/api/users/deactivate`,
+                                {
+                                    method: "PUT",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json",
+
+                                        Authorization:
+                                            `Bearer ${token}`
+                                    },
+
+                                    body:
+                                        JSON.stringify({
+                                            password:
+                                                password
+                                        })
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (!response.ok) {
+
+                            deactivateAccountMessage.className =
+                                "form-message error";
+
+
+                            deactivateAccountMessage.textContent =
+                                data.message;
+
+
+                            return;
+
+                        }
+
+
+                        deactivateAccountMessage.className =
+                            "form-message success";
+
+
+                        deactivateAccountMessage.textContent =
+                            "Account deactivated successfully.";
+
+
+                        document
+                            .getElementById(
+                                "deactivateAccountForm"
+                            )
+                            .reset();
+
+
+                        localStorage.removeItem(
+                            "gamerhubToken"
+                        );
+
+
+                        localStorage.removeItem(
+                            "gamerhubUser"
+                        );
+
+
+                        currentUser =
+                            null;
+
+
+                        setTimeout(
+                            function () {
+
+                                showLandingPage();
+
+                            },
+                            1400
+                        );
+
+
+                    } catch (error) {
+
+                        deactivateAccountMessage.className =
+                            "form-message error";
+
+
+                        deactivateAccountMessage.textContent =
+                            "Cannot connect to the GamerHub backend.";
+
+                    } finally {
+
+                        button.disabled =
+                            false;
+
+
+                        button.textContent =
+                            "Deactivate My Account";
+
+                    }
+
+                }
+            );
+
+
+        /* CLICK OUTSIDE MODALS */
+
+        [
+            registerModal,
+            loginModal,
+            forgotPasswordModal,
+            editProfileModal,
+            changePasswordModal,
+            deactivateAccountModal
+        ].forEach(
+            function (modal) {
+
+                modal.addEventListener(
+                    "click",
+                    function (event) {
+
+                        if (
+                            event.target ===
+                            modal
+                        ) {
+
+                            modal.classList.remove(
+                                "show"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* START GAMERHUB */
+
+        function startGamerHub() {
+
+            const parameters =
+                new URLSearchParams(
+                    window.location.search
+                );
+
+
+            const resetToken =
+                parameters.get(
+                    "resetToken"
+                );
+
+
+            if (resetToken) {
+
+                showLandingPage();
+
+
+                openResetPasswordModal(
+                    resetToken
+                );
+
+
+                return;
+
+            }
+
+
+            loadCurrentUser();
+
+        }
+
+
+        startGamerHub();
+
+    </script>
+
+</body>
+
+</html>
